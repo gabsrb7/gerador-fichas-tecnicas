@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <title>Gerador de fichas</title>
+</head>
+    <body>
+
+        <h1>Gerador de fichas técnicas</h1>
+    
+                        <!--CATEGORIA-->
+        <form id="form">
+            <label for="categoria">Selecione a categoria</label>                 
+            <select id="categoria" name="categoria">
+                    <option value="escolha">Escolha uma categoria</option>
+                    <option value="lamina">Lâmina</option>
+                    <option value="ferramenta-abertura">Ferramenta de abertura</option>
+                    <option value="chave-telecomando-vvdi">Chave Telecomando VVDI (sem chip)</option>
+                    <option value="chave-telecomando-kd">Chave Telecomando KD (sem chip)</option>
+                    <option value="chave-telecomando-completa">Chave Telecomando Completa</option>
+                    <option value="chave-vvdi-xs">Chave VVDI XS (Smart)</option>
+                    <option value="chave-oca-reposicao">Chave Oca de Reposição</option>
+                    <option value="chave-oca-presenca">Chave Oca Presença</option>
+                    <option value="chave-gaveta">Chave gaveta</option>
+                    <option value="chave-kd-zb">Chave KD ZB (Smart)</option>
+                    <option value="chave-completa-presenca">Chave completa Presença</option>
+                    <option value="chave-vvdi-xn">Chave VVDI XN</option>
+                    <option value="chave-vvdi-xe">Chave VVDI XE</option>
+                    <option value="chave-vvdi-xk">Chave VVDI XK</option>
+                    <option value="chave-kd-b">Chave KD B</option>
+                    <option value="chave-kd-nb">Chave KD NB</option>
+                    <option value="chave-canivete-completa">Chave canivete completa</option>           
+                    <option value="lishi">Ferramenta Lishi</option>
+                    <option value="chave-canivete-adaptacao">Chave canivete adaptação</option>
+                    <option value="chave-7-alarmes">Bateria</option>
+                    <option value="chave-canivete-olimpus-led-azul">Chave canivete Olimpus led azul</option>
+                    <option value="chave-canivete-olimpus-led-vermelho">Chave canivete Olimpus led vermelho</option>
+                    <option value="capa-controle">Capa controle</option>
+                    <option value="capa-controle-positron">Capa controle Pósitron</option>
+                    <option value="chave-autel">Chave Smart Autel</option>
+                    <option value="chifrinho">Chifrinho</option>
+                    <option value="chip">Chip</option>
+                    <option value="cilindro">Cilindro</option>
+                    <option value="kit-remo">Kit remo</option>
+                    <option value="logomarca">Logomarca</option>
+
+            </select>
+
+
+
+                <!--CATEGORIA LÂMINA-->
+ 
+    <div id="montadora-lamina-container" style="display: none; margin-top: 1em;">
+        <label for="montadora-lamina">Montadora da chave</label>
+        <select id="montadora-lamina" name="montadora-lamina" style="text-align: center;">
+            <option value="">Selecione a montadora</option>
+            <option value="alfa-romeo">Alfa Romeo</option>
+            <option value="aston-martin">Aston Martin</option>
+            <option value="audi">Audi</option>
+            <option value="autel">Autel</option>
+            <option value="bentley">Bentley</option>
+            <option value="bmw">BMW</option>
+            <option value="byd">BYD</option>
+            <option value="cadillac">Cadillac</option>
+            <option value="chery">Chery</option>
+            <option value="chrysler">Chrysler</option>
+            <option value="citroen">Citroen</option>
+            <option value="dodge">Dodge</option>
+            <option value="ferrari">Ferrari</option>
+            <option value="fiat">Fiat</option>
+            <option value="ford">Ford</option>
+            <option value="gm">GM</option>
+            <option value="honda">Honda</option>
+            <option value="hyundai">Hyundai</option>
+            <option value="jaguar">Jaguar</option>
+            <option value="jeep">Jeep</option>
+            <option value="kawasaki">Kawasaki</option>
+            <option value="keydiy">Keydiy</option>
+            <option value="kia">Kia</option>
+            <option value="land-rover">Land Rover</option>
+            <option value="mercedes">Mercedes</option>
+            <option value="mini">Mini</option>
+            <option value="mitsubishi">Mitsubishi</option>
+            <option value="nissan">Nissan</option>
+            <option value="peugeot">Peugeot</option>
+            <option value="porsche">Porsche</option>
+            <option value="range-rover">Range Rover</option>
+            <option value="renault">Renault</option>
+            <option value="rolls-royce">Rolls Royce</option>
+            <option value="ssangyong">Ssangyong</option>
+            <option value="suzuki">Suzuki</option>
+            <option value="toyota">Toyota</option>
+            <option value="volvo">Volvo</option>
+            <option value="vw">VW</option>
+            <option value="xhorse">Xhorse</option>
+            <option value="yamaha">Yamaha</option>
+        </select>
+    </div>
+
+
+    <div id="tipo-lamina-container" style="display:none; margin-top: 1em;"> 
+            <label for="tipo-lamina">Selecione o tipo de Lâmina</label>
+            <select id="tipo-lamina" name="tipo-lamina" >
+                    <option value="palito">Palito</option>
+                    <option value="pantografica">Pantográfica</option>
+                    <option value="yale">Yale</option>
+            </select>
+    </div>
+
+    <div id="silca-container" style="display: none; margin-top: 1em;">
+            <label for="silca">Selecione o tipo de Silca</label>
+            <input type="text" id="silca-lamina" name="silca-lamina" placeholder="Ex: HU100;">       
+    </div>
+
+
+                <!--CATEGORIA FERRAMENTA DE ABERTURA-->
+
+
+    <div id="silca-ferramenta-container" style="display: none; margin-top: 1em;">
+            <label for="silca-ferramenta">Digite a silca</label>
+            <input type="text" id="silca-ferramenta" name="silca-ferramenta" placeholder="Ex: HU101R" style="text-align: center;">       
+    </div>
+
+    <div id="lista-montadoras-container" style="display: none; margin-top: 1em;">
+            <label for="montadora">Montadoras compatíveis</label>    
+            <input type="text" id="montadora" name="montadora" placeholder="Ex: Fiat" style="text-align: center;">
+    </div>
+
+
+                <!--CATEGORIA CHAVE TELECOMANDO VVDI--> 
+
+     
+    <div id="chave-telecomando-vvdi-container" style="display: none; margin-top: 1em;">
+            <label for="modelo-chave-telecomando-vvdi">Modelo da Chave VVDI</label>
+            <input type="text" id="modelo-chave-telecomando-vvdi" name="modelo-chave-telecomando-vvdi" placeholder="Ex: XKDS01EN" style="text-align: center;">    
+    </div>                
+
+
+                <!--CATEGORIA CHAVE TELECOMANDO KD--> 
+
+     
+    <div id="chave-telecomando-kd-container" style="display: none; margin-top: 1em;">
+            <label for="modelo-chave-telecomando-kd">Modelo da Chave KD</label>
+            <input type="text" id="modelo-chave-telecomando-kd" name="modelo-chave-telecomando-kd" placeholder="Ex: XKDS01EN" style="text-align: center;">    
+    </div>
+
+
+                <!--CATEGORIA CHAVE TELECOMANDO COMPLETA--> 
+
+     
+    <div id="montadora-chave-telecomando-completa-container" style="display: none; margin-top: 1em;">
+            <label for="montadora-chave-telecomando-completa">Montadora da chave</label>
+            <select id="montadora-chave-telecomando-completa" name="montadora-chave-telecomando-completa" style="text-align: center;">
+                    <option value="">Selecione a montadora </option>
+                    <option value="alfa-romeo">Alfa Romeo</option>
+                    <option value="aston-martin">Aston Martin</option>
+                    <option value="audi">Audi</option>
+                    <option value="autel">Autel</option>
+                    <option value="bentley">Bentley</option>
+                    <option value="bmw">BMW</option>
+                    <option value="byd">BYD</option>
+                    <option value="cadillac">Cadillac</option>
+                    <option value="chery">Chery</option>
+                    <option value="chrysler">Chrysler</option>
+                    <option value="citroen">Citroen</option>
+                    <option value="dodge">Dodge</option>
+                    <option value="ferrari">Ferrari</option>
+                    <option value="fiat">Fiat</option>
+                    <option value="ford">Ford</option>
+                    <option value="gm">GM</option>
+                    <option value="honda">Honda</option>
+                    <option value="hyundai">Hyundai</option>
+                    <option value="jaguar">Jaguar</option>
+                    <option value="jeep">Jeep</option>
+                    <option value="kawasaki">Kawasaki</option>
+                    <option value="keydiy">Keydiy</option>
+                    <option value="kia">Kia</option>
+                    <option value="land-rover">Land Rover</option>
+                    <option value="mercedes">Mercedes</option>
+                    <option value="mini">Mini</option>
+                    <option value="mitsubishi">Mitsubishi</option>
+                    <option value="nissan">Nissan</option>
+                    <option value="peugeot">Peugeot</option>
+                    <option value="porsche">Porsche</option>
+                    <option value="range-rover">Range Rover</option>
+                    <option value="renault">Renault</option>
+                    <option value="rolls-royce">Rolls Royce</option>
+                    <option value="ssangyong">Ssangyong</option>
+                    <option value="suzuki">Suzuki</option>
+                    <option value="toyota">Toyota</option>
+                    <option value="volvo">Volvo</option>
+                    <option value="vw">VW</option>
+                    <option value="xhorse">Xhorse</option>
+                    <option value="yamaha">Yamaha</option>
+            </select>
+    </div>
+    
+    <div id="numero-botoes-chave-telecomando-completa-container" style="display: none; margin-top: 1em;">
+            <label for="numero-botoes-chave-telecomando-completa">Número de botões:</label>
+            <select id="numero-botoes-chave-telecomando-completa" name="numero-botoes-chave-telecomando-completa" style="text-align: center;">
+                    <option value="">Selecione o número de botões</option>
+                    <option value="1-botao">1 botão</option>
+                    <option value="2-botoes">2 botões</option>
+                    <option value="3-botoes">3 botões</option>
+                    <option value="4-botoes">4 botões</option>
+            </select>
+    </div>
+
+    <div id="botoes-chave-telecomando-completa-container" style="display: none; margin-top: 1em;">
+            <label for="botoes-chave-telecomando-completa">Botões da chave</label>
+        <br>
+                    <input type="checkbox" name="botoes[]" value="trava"> Trava<br>
+                    <input type="checkbox" name="botoes[]" value="destrava"> Destrava<br>
+                    <input type="checkbox" name="botoes[]" value="panico"> Pânico<br>
+                    <input type="checkbox" name="botoes[]" value="porta-malas"> Porta-malas
+    </div>
+
+    <div id="itens-incluidos-chave-telecomando-completa-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+        <br>
+        
+        <div class="item-row-chave-telecomando-completa">
+            <span>Carcaça completa:</span>
+            <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+            <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+            <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-telecomando-completa">
+            <span>Circuito interno:</span>
+            <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+            <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+            <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-telecomando-completa">
+            <span>Bateria:</span>
+            <input type="radio" name="bateria" value="incluido" checked> Incluído
+            <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+            <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-telecomando-completa">
+            <span>Logomarca:</span>
+            <input type="radio" name="logomarca" value="incluido" checked> Incluído
+            <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+            <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-telecomando-completa">
+            <span>Lâmina:</span>
+            <input type="radio" name="lamina" value="incluido" checked> Incluído
+            <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+            <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-telecomando-completa">
+            <span>Chip:</span>
+            <input type="radio" name="chip" value="incluido" checked> Incluído
+            <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+            <input type="radio" name="chip" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-telecomando-completa">
+            <span>Suporte bateria carcaça:</span>
+            <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+            <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+            <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-telecomando-completa">
+            <span>Suporte bateria placa:</span>
+            <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+            <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+            <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+        </div>
+        
+    </div>
+
+    <div id="observacoes-chave-telecomando-completa-container" style="display:none; margin-top: 1em;">
+                    <label for="observacoes-chave-telecomando-completa">Observações</label>
+        <br>
+                    <textarea id="observacoes-chave-telecomando-completa" name="observacoes-chave-telecomando-completa" rows="4" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+    </div>
+           
+
+    <div id="lista-compatibilidade-chave-telecomando-completa-container" style="display:none; margin-top: 1em;">
+                    <label for="lista-compatibilidade-chave-telecomando-completa">Lista de compatibilidade</label>
+        <br>
+                    <textarea id="lista-compatibilidade-chave-telecomando-completa" name="lista-compatibilidade-chave-telecomando-completa" rows="4" cols="50" placeholder="Digite aqui a lista de compatibilidade..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="frequencia-chave-telecomando-completa-container" style="display:none; margin-top: 1em;">
+                    <label for="frequencia-chave-telecomando-completa">Frequência</label>
+        <br>
+                    <textarea id="frequencia-chave-telecomando-completa" name="frequencia-chave-telecomando-completa" rows="1" cols="50" placeholder="Digite aqui a frequência..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="leitura-chip-chave-telecomando-completa-container" style="display:none; margin-top: 1em;">
+                    <label for="leitura-chip-chave-telecomando-completa">Leitura do chip</label>
+        <br>
+                    <textarea id="leitura-chip-chave-telecomando-completa" name="leitura-chip-chave-telecomando-completa" rows="1" cols="50" placeholder="Digite aqui a leitura do chip..." style="resize: none;"></textarea>
+    </div>
+    
+    <div id="tipo-bateria-chave-telecomando-completa-container" style="display:none; margin-top: 1em;">
+                    <label for="tipo-bateria-chave-telecomando-completa">Tipo de bateria</label>
+        <br>
+                    <textarea id="tipo-bateria-chave-telecomando-completa" name="tipo-bateria-chave-telecomando-completa" rows="1" cols="50" placeholder="Digite aqui o tipo de bateria..." style="resize: none;"></textarea>
+    </div>
+
+
+                <!--CATEGORIA VVDI XS--> 
+
+     
+    <div id="chave-vvdi-xs-container" style="display: none; margin-top: 1em;">
+            <label for="modelo-chave-vvdi-xs">Modelo da Chave VVDI</label>
+            <input type="text" id="modelo-chave-vvdi-xs" name="modelo-chave-vvdi-xs" placeholder="Ex: XSDS01EN" style="text-align: center;">    
+    </div>
+
+
+                <!--CATEGORIA CHAVE OCA REPOSICAO--> 
+
+
+    <div id="chave-oca-reposicao-container" style="display: none; margin-top: 1em;">
+     <label for="montadora-chave-oca-reposicao">Montadora</label>
+            <select id="montadora-chave-oca-reposicao" name="montadora-chave-oca-reposicao" style="text-align: center;">
+                    <option value="">Selecione a montadora </option>
+                    <option value="alfa-romeo">Alfa Romeo</option>
+                    <option value="aston-martin">Aston Martin</option>
+                    <option value="audi">Audi</option>
+                    <option value="autel">Autel</option>
+                    <option value="bentley">Bentley</option>
+                    <option value="bmw">BMW</option>
+                    <option value="byd">BYD</option>
+                    <option value="cadillac">Cadillac</option>
+                    <option value="chery">Chery</option>
+                    <option value="chrysler">Chrysler</option>
+                    <option value="citroen">Citroen</option>
+                    <option value="dodge">Dodge</option>
+                    <option value="ferrari">Ferrari</option>
+                    <option value="fiat">Fiat</option>
+                    <option value="ford">Ford</option>
+                    <option value="gm">GM</option>
+                    <option value="honda">Honda</option>
+                    <option value="hyundai">Hyundai</option>
+                    <option value="jaguar">Jaguar</option>
+                    <option value="jeep">Jeep</option>
+                    <option value="kawasaki">Kawasaki</option>
+                    <option value="keydiy">Keydiy</option>
+                    <option value="kia">Kia</option>
+                    <option value="land-rover">Land Rover</option>
+                    <option value="mercedes">Mercedes</option>
+                    <option value="mini">Mini</option>
+                    <option value="mitsubishi">Mitsubishi</option>
+                    <option value="nissan">Nissan</option>
+                    <option value="peugeot">Peugeot</option>
+                    <option value="porsche">Porsche</option>
+                    <option value="range-rover">Range Rover</option>
+                    <option value="renault">Renault</option>
+                    <option value="rolls-royce">Rolls Royce</option>
+                    <option value="ssangyong">Ssangyong</option>
+                    <option value="suzuki">Suzuki</option>
+                    <option value="toyota">Toyota</option>
+                    <option value="volvo">Volvo</option>
+                    <option value="vw">VW</option>
+                    <option value="xhorse">Xhorse</option>
+                    <option value="yamaha">Yamaha</option>
+            </select>
+    </div>
+    
+<div id="numero-botoes-chave-oca-reposicao-container" style="display: none; margin-top: 1em;">
+            <label for="numero-botoes-chave-oca-reposicao">Número de botões:</label>
+            <select id="numero-botoes-chave-oca-reposicao" name="numero-botoes-chave-oca-reposicao" style="text-align: center;">
+                    <option value="">Selecione o número de botões</option>
+                    <option value="1-botao">1 botão</option>
+                    <option value="2-botoes">2 botões</option>
+                    <option value="3-botoes">3 botões</option>
+                    <option value="4-botoes">4 botões</option>
+                    <option value="5-botoes">5 botões</option>
+            </select>
+    </div>
+
+     <div id="botoes-chave-oca-reposicao-container" style="display: none; margin-top: 1em;">
+            <label for="botoes-chave-oca-reposicao">Botões da chave</label>
+        <br>
+                    <input type="checkbox" name="botoes[]" value="trava"> Trava<br>
+                    <input type="checkbox" name="botoes[]" value="destrava"> Destrava<br>
+                    <input type="checkbox" name="botoes[]" value="panico"> Pânico<br>
+                    <input type="checkbox" name="botoes[]" value="porta-malas"> Porta-malas
+    </div>   
+
+    <div id="itens-incluidos-chave-oca-reposicao-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+        <br>
+        
+        <div class="item-row-chave-oca-reposicao">
+                    <span>Carcaça completa:</span>
+                    <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+                    <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-oca-reposicao">
+                    <span>Circuito interno:</span>
+                    <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+                    <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-oca-reposicao">
+                    <span>Bateria:</span>
+                    <input type="radio" name="bateria" value="incluido" checked> Incluído
+                    <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-oca-reposicao">
+                    <span>Logomarca:</span>
+                    <input type="radio" name="logomarca" value="incluido" checked> Incluído
+                    <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-oca-reposicao">
+                    <span>Lâmina:</span>
+                    <input type="radio" name="lamina" value="incluido" checked> Incluído
+                    <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-oca-reposicao">
+                    <span>Chip:</span>
+                    <input type="radio" name="chip" value="incluido" checked> Incluído
+                    <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="chip" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-oca-reposicao">
+                    <span>Suporte bateria na carcaça:</span>
+                    <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+                    <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+                    <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+        </div>
+        
+        <div class="item-row-chave-oca-reposicao">
+                    <span>Suporte bateria na placa:</span>
+                    <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+                    <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+                    <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+        </div>
+        
+    </div>
+
+    <div id="observacoes-chave-oca-reposicao-container" style="display:none; margin-top: 1em;">
+                    <label for="observacoes-chave-oca-reposicao">Observações</label>
+        <br>
+                    <textarea id="observacoes-chave-oca-reposicao" name="observacoes-chave-oca-reposicao" rows="4" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="lista-compatibilidade-chave-oca-reposicao-container" style="display:none; margin-top: 1em;">
+                    <label for="lista-compatibilidade-chave-oca-reposicao">Lista de compatibilidade</label>
+        <br>
+                    <textarea id="lista-compatibilidade-chave-oca-reposicao" name="lista-compatibilidade-chave-oca-reposicao" rows="4" cols="50" placeholder="Digite aqui a lista de compatibilidade..." style="resize: none;"></textarea>
+    </div>
+
+
+                <!--CATEGORIA CHAVE OCA PRESENCA-->
+
+
+    <div id="chave-oca-presenca-container" style="display: none; margin-top: 1em;">
+     <label for="montadora-chave-oca-presenca">Montadora</label>
+            <select id="montadora-chave-oca-presenca" name="montadora-chave-oca-presenca" style="text-align: center;">
+                    <option value="">Selecione a montadora </option>
+                    <option value="alfa-romeo">Alfa Romeo</option>
+                    <option value="aston-martin">Aston Martin</option>
+                    <option value="audi">Audi</option>
+                    <option value="autel">Autel</option>
+                    <option value="bentley">Bentley</option>
+                    <option value="bmw">BMW</option>
+                    <option value="byd">BYD</option>
+                    <option value="cadillac">Cadillac</option>
+                    <option value="chery">Chery</option>
+                    <option value="chrysler">Chrysler</option>
+                    <option value="citroen">Citroen</option>
+                    <option value="dodge">Dodge</option>
+                    <option value="ferrari">Ferrari</option>
+                    <option value="fiat">Fiat</option>
+                    <option value="ford">Ford</option>
+                    <option value="gm">GM</option>
+                    <option value="honda">Honda</option>
+                    <option value="hyundai">Hyundai</option>
+                    <option value="jaguar">Jaguar</option>
+                    <option value="jeep">Jeep</option>
+                    <option value="kawasaki">Kawasaki</option>
+                    <option value="keydiy">Keydiy</option>
+                    <option value="kia">Kia</option>
+                    <option value="land-rover">Land Rover</option>
+                    <option value="mercedes">Mercedes</option>
+                    <option value="mini">Mini</option>
+                    <option value="mitsubishi">Mitsubishi</option>
+                    <option value="nissan">Nissan</option>
+                    <option value="peugeot">Peugeot</option>
+                    <option value="porsche">Porsche</option>
+                    <option value="range-rover">Range Rover</option>
+                    <option value="renault">Renault</option>
+                    <option value="rolls-royce">Rolls Royce</option>
+                    <option value="ssangyong">Ssangyong</option>
+                    <option value="suzuki">Suzuki</option>
+                    <option value="toyota">Toyota</option>
+                    <option value="volvo">Volvo</option>
+                    <option value="vw">VW</option>
+                    <option value="xhorse">Xhorse</option>
+                    <option value="yamaha">Yamaha</option>
+            </select>
+    </div>
+
+    <div id="numero-botoes-chave-oca-presenca-container" style="display: none; margin-top: 1em;">
+            <label for="numero-botoes-chave-oca-presenca">Número de botões:</label>
+            <select id="numero-botoes-chave-oca-presenca" name="numero-botoes-chave-oca-presenca" style="text-align: center;">
+                    <option value="">Selecione o número de botões</option>
+                    <option value="1-botao">1 botão</option>
+                    <option value="2-botoes">2 botões</option>
+                    <option value="3-botoes">3 botões</option>
+                    <option value="4-botoes">4 botões</option>
+                    <option value="5-botoes">5 botões</option>
+                    <option value="6-botoes">6 botões</option>
+            </select>
+    </div>
+
+    <div class="status-row-logomarca-chave-oca-presenca" style="display: none; margin-top: 1em;">
+                    <span>Logomarca:</span>
+                    <input type="radio" name="logomarca-chave-oca-presenca" value="incluido" checked> Acompanha
+                    <input type="radio" name="logomarca-chave-oca-presenca" value="nao-incluido"> Não acompanha logomarca
+                    <input type="radio" name="logomarca-chave-oca-presenca" value="nao-se-aplica"> Não possui espaço para logomarca
+    </div>
+
+    <div id="botoes-chave-oca-presenca-container" style="display: none; margin-top: 1em;">
+            <label for="botoes-chave-oca-presenca">Botões da chave</label>
+        <br>
+                    <input type="checkbox" name="botoes[]" value="trava"> Trava<br>
+                    <input type="checkbox" name="botoes[]" value="destrava"> Destrava<br>
+                    <input type="checkbox" name="botoes[]" value="panico"> Pânico<br>
+                    <input type="checkbox" name="botoes[]" value="porta-malas"> Porta-malas<br>
+                    <input type="checkbox" name="botoes[]" value="alarmes"> Partida remota<br>
+                    <input type="checkbox" name="botoes[]" value="outros"> Farol
+    </div>
+
+    <div id="itens-incluidos-chave-oca-presenca-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+        <br>
+        
+        <div class="item-row-chave-oca-presenca">
+                    <span>Carcaça completa:</span>
+                    <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+                    <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-oca-presenca">
+                    <span>Circuito interno:</span>
+                    <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+                    <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-oca-presenca">
+                    <span>Bateria:</span>
+                    <input type="radio" name="bateria" value="incluido" checked> Incluído
+                    <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-oca-presenca">
+                    <span>Logomarca:</span>
+                    <input type="radio" name="logomarca" value="incluido" checked> Incluído
+                    <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-oca-presenca">
+                    <span>Lâmina:</span>
+                    <input type="radio" name="lamina" value="incluido" checked> Incluído
+                    <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-oca-presenca">
+                 <span>Chip:</span>
+                    <input type="radio" name="chip" value="incluido" checked> Incluído
+                    <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="chip" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-oca-presenca">
+                    <span>Suporte bateria na carcaça:</span>
+                    <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+                    <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+                    <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-oca-presenca">
+                    <span>Suporte bateria na placa:</span>
+                    <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+                    <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+                    <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+        </div>
+        
+    </div>
+
+    <div id="tipo-bateria-chave-oca-presenca-container" style="display:none; margin-top: 1em;">
+            <label for="tipo-bateria-chave-oca-presenca">Tipo de bateria</label>
+        <br>
+                    <textarea id="tipo-bateria-chave-oca-presenca" name="tipo-bateria-chave-oca-presenca" rows="1" cols="50" placeholder="Digite aqui o tipo de bateria..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="observacoes-chave-oca-presenca-container" style="display:none; margin-top: 1em;">
+                    <label for="observacoes-chave-oca-presenca">Observações</label>
+        <br>
+                    <textarea id="observacoes-chave-oca-presenca" name="observacoes-chave-oca-presenca" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+
+    </div>
+
+    <div id="lista-compatibilidade-chave-oca-presenca-container" style="display:none; margin-top: 1em;">
+        <label for="lista-compatibilidade-chave-oca-presenca">Lista de compatibilidade</label>
+        <br>
+                    <textarea id="lista-compatibilidade-chave-oca-presenca" name="lista-compatibilidade-chave-oca-presenca" rows="4" cols="50" placeholder="Digite aqui a lista de compatibilidade..." style="resize: none;"></textarea>
+    </div>
+
+    
+
+                <!--CATEGORIA CHAVE GAVETA-->
+
+
+
+    <div id="chave-gaveta-container" style="display: none; margin-top: 1em;">
+        <label for="montadora-chave-gaveta">Montadora</label>
+            <select id="montadora-chave-gaveta" name="montadora-chave-gaveta" style="text-align: center;">
+                    <option value="">Selecione a montadora </option>
+                    <option value="alfa-romeo">Alfa Romeo</option>
+                    <option value="aston-martin">Aston Martin</option>
+                    <option value="audi">Audi</option>
+                    <option value="autel">Autel</option>
+                    <option value="bentley">Bentley</option>
+                    <option value="bmw">BMW</option>
+                    <option value="byd">BYD</option>
+                    <option value="cadillac">Cadillac</option>
+                    <option value="chery">Chery</option>
+                    <option value="chrysler">Chrysler</option>
+                    <option value="citroen">Citroen</option>
+                    <option value="dodge">Dodge</option>
+                    <option value="ferrari">Ferrari</option>
+                    <option value="fiat">Fiat</option>
+                    <option value="ford">Ford</option>
+                    <option value="gm">GM</option>
+                    <option value="honda">Honda</option>
+                    <option value="hyundai">Hyundai</option>
+                    <option value="jaguar">Jaguar</option>
+                    <option value="jeep">Jeep</option>
+                    <option value="kawasaki">Kawasaki</option>
+                    <option value="keydiy">Keydiy</option>
+                    <option value="kia">Kia</option>
+                    <option value="land-rover">Land Rover</option>
+                    <option value="mercedes">Mercedes</option>
+                    <option value="mini">Mini</option>
+                    <option value="mitsubishi">Mitsubishi</option>
+                    <option value="nissan">Nissan</option>
+                    <option value="peugeot">Peugeot</option>
+                    <option value="porsche">Porsche</option>
+                    <option value="range-rover">Range Rover</option>
+                    <option value="renault">Renault</option>
+                    <option value="rolls-royce">Rolls Royce</option>
+                    <option value="ssangyong">Ssangyong</option>
+                    <option value="suzuki">Suzuki</option>
+                    <option value="toyota">Toyota</option>
+                    <option value="volvo">Volvo</option>
+                    <option value="vw">VW</option>
+                    <option value="xhorse">Xhorse</option>
+                    <option value="yamaha">Yamaha</option>
+            </select>
+    </div>
+
+    <div id="tipo-lamina-chave-gaveta-container" style="display: none; margin-top: 1em;">
+            <label for="tipo-lamina-chave-gaveta">Tipo de lâmina</label>
+            <select name="tipo-lamina-chave-gaveta" id="tipo-lamina-chave-gaveta" style="text-align: center;">
+                    <option value="">Selecione o tipo de lâmina</option>
+                    <option value="palito">Palito</option>
+                    <option value="pantografica">Pantográfica</option>
+                    <option value="yale">Yale</option>
+            </select>
+    </div>                              
+
+    <div id="silca-lamina-chave-gaveta-container" style="display: none; margin-top: 1em;">
+            <label for="silca-lamina-chave-gaveta">Código da lâmina Silca</label>
+            <input type="text" id="silca-lamina-chave-gaveta" name="silca-lamina-chave-gaveta" placeholder="Ex: HU101" style="text-align: center;">
+    </div>
+
+
+    <div id="itens-incluidos-chave-gaveta-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens:</label>
+        <br>
+
+        <div class="item-row-chave-gaveta" style="display: none; margin-top: 1em;">
+        
+                    <span>Logomarca:</span>
+                    <input type="radio" name="logomarca-chave-gaveta" value="incluido" checked> Incluído
+                    <input type="radio" name="logomarca-chave-gaveta" value="nao-incluido"> Não incluído
+                    <input type="radio" name="logomarca-chave-gaveta" value="nao-se-aplica"> Não possui espaço para logomarca
+        </div>
+
+        <div class="item-row-chave-gaveta" style="display: none; margin-top: 1em;">
+                    <span>Chip:</span>
+                    <input type="radio" name="chip-chave-gaveta" value="incluido" checked> Incluído
+                    <input type="radio" name="chip-chave-gaveta" value="nao-incluido"> Não incluído
+                    <input type="radio" name="chip-chave-gaveta" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-gaveta" style="display: none; margin-top: 1em;">
+                    <span>Suporte para chip:</span>
+                    <input type="radio" name="suporte-para-chip-chave-gaveta" value="incluido" checked> Incluído
+                    <input type="radio" name="suporte-para-chip-chave-gaveta" value="nao-incluido"> Não incluído
+                    <input type="radio" name="suporte-para-chip-chave-gaveta" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-gaveta" style="display: none; margin-top: 1em;">
+                    <span>Lamina:</span>
+                    <input type="radio" name="lamina-chave-gaveta" value="incluido" checked> Incluído
+                    <input type="radio" name="lamina-chave-gaveta" value="nao-incluido"> Não incluído
+                    <input type="radio" name="lamina-chave-gaveta" value="nao-se-aplica"> N/A
+        </div>
+    </div>
+
+
+               <!--CATEGORIA CHAVE KD ZB-->
+
+
+    <div id="modelo-chave-kd-zb-container" style="display: none; margin-top: 1em;">
+            <label for="modelo-chave-kd-zb">Modelo da Chave VVDI</label>
+            <input type="text" id="modelo-chave-kd-zb" name="modelo-chave-kd-zb" placeholder="Ex: XSDS01EN" style="text-align: center;">    
+    </div>
+
+
+
+               <!--CATEGORIA CHAVE COMPLETA PRESENCA-->
+
+
+
+    <div id="chave-completa-presenca-container" style="display: none; margin-top: 1em;">
+        <label for="montadora-chave-completa-presenca">Montadora</label>
+            <select id="montadora-chave-completa-presenca" name="montadora-chave-completa-presenca" style="text-align: center;">
+                    <option value="">Selecione a montadora </option>
+                    <option value="alfa-romeo">Alfa Romeo</option>
+                    <option value="aston-martin">Aston Martin</option>
+                    <option value="audi">Audi</option>
+                    <option value="autel">Autel</option>
+                    <option value="bentley">Bentley</option>
+                    <option value="bmw">BMW</option>
+                    <option value="byd">BYD</option>
+                    <option value="cadillac">Cadillac</option>
+                    <option value="chery">Chery</option>
+                    <option value="chrysler">Chrysler</option>
+                    <option value="citroen">Citroen</option>
+                    <option value="dodge">Dodge</option>
+                    <option value="ferrari">Ferrari</option>
+                    <option value="fiat">Fiat</option>
+                    <option value="ford">Ford</option>
+                    <option value="gm">GM</option>
+                    <option value="honda">Honda</option>
+                    <option value="hyundai">Hyundai</option>
+                    <option value="jaguar">Jaguar</option>
+                    <option value="jeep">Jeep</option>
+                    <option value="kawasaki">Kawasaki</option>
+                    <option value="keydiy">Keydiy</option>
+                    <option value="kia">Kia</option>
+                    <option value="land-rover">Land Rover</option>
+                    <option value="mercedes">Mercedes</option>
+                    <option value="mini">Mini</option>
+                    <option value="mitsubishi">Mitsubishi</option>
+                    <option value="nissan">Nissan</option>
+                    <option value="peugeot">Peugeot</option>
+                    <option value="porsche">Porsche</option>
+                    <option value="range-rover">Range Rover</option>
+                    <option value="renault">Renault</option>
+                    <option value="rolls-royce">Rolls Royce</option>
+                    <option value="ssangyong">Ssangyong</option>
+                    <option value="suzuki">Suzuki</option>
+                    <option value="toyota">Toyota</option>
+                    <option value="volvo">Volvo</option>
+                    <option value="vw">VW</option>
+                    <option value="xhorse">Xhorse</option>
+                    <option value="yamaha">Yamaha</option>
+            </select>
+    </div>
+
+    <div class="status-row-logomarca-chave-completa-presenca" style="display: none; margin-top: 1em;">
+                    <span>Logomarca:</span>
+                    <input type="radio" name="logomarca-chave-completa-presenca" value="incluido" checked> Acompanha
+                    <input type="radio" name="logomarca-chave-completa-presenca" value="nao-incluido"> Não acompanha logomarca
+                    <input type="radio" name="logomarca-chave-completa-presenca" value="nao-se-aplica"> Não possui espaço para logomarca
+    </div>
+
+    <div id="numero-botoes-chave-completa-presenca-container" style="display: none; margin-top: 1em;">
+            <label for="numero-botoes-chave-completa-presenca">Número de botões:</label>
+            <select id="numero-botoes-chave-completa-presenca" name="numero-botoes-chave-completa-presenca" style="text-align: center;">
+                    <option value="">Selecione o número de botões</option>
+                    <option value="1-botao">1 botão</option>
+                    <option value="2-botoes">2 botões</option>
+                    <option value="3-botoes">3 botões</option>
+                    <option value="4-botoes">4 botões</option>
+                    <option value="5-botoes">5 botões</option>
+                    <option value="6-botoes">6 botões</option>
+            </select>
+    </div>    
+
+    <div id="botoes-chave-completa-presenca-container" style="display: none; margin-top: 1em;">
+            <label for="botoes-chave-completa-presenca">Botões da chave</label>
+        <br>
+                    <input type="checkbox" name="botoes[]" value="trava"> Trava<br>
+                    <input type="checkbox" name="botoes[]" value="destrava"> Destrava<br>
+                    <input type="checkbox" name="botoes[]" value="panico"> Pânico<br>
+                    <input type="checkbox" name="botoes[]" value="porta-malas"> Porta-malas<br>
+                    <input type="checkbox" name="botoes[]" value="alarmes"> Partida remota<br>
+                    <input type="checkbox" name="botoes[]" value="outros"> Farol
+    </div>
+
+    <div id="itens-incluidos-chave-completa-presenca-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+        <br>
+        
+        <div class="item-row-chave-completa-presenca">
+                    <span>Carcaça completa:</span>
+                    <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+                    <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-completa-presenca">
+                    <span>Circuito interno:</span>
+                    <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+                    <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-completa-presenca">
+                    <span>Bateria:</span>
+                    <input type="radio" name="bateria" value="incluido" checked> Incluído
+                    <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-completa-presenca">
+                    <span>Logomarca:</span>
+                    <input type="radio" name="logomarca" value="incluido" checked> Incluído
+                    <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-completa-presenca">
+                    <span>Adesivo:</span>
+                    <input type="radio" name="adesivo" value="incluido" checked> Incluído
+                    <input type="radio" name="adesivo" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="adesivo" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-completa-presenca">
+                    <span>Lâmina:</span>
+                    <input type="radio" name="lamina" value="incluido" checked> Incluído
+                    <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-completa-presenca">
+                 <span>Chip:</span>
+                    <input type="radio" name="chip" value="incluido" checked> Incluído
+                    <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="chip" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-completa-presenca">
+                    <span>Suporte bateria na carcaça:</span>
+                    <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+                    <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+                    <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-completa-presenca">
+                    <span>Suporte bateria na placa:</span>
+                    <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+                    <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+                    <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+        </div>
+        
+    </div>
+
+    <div id="observacoes-lamina-chave-completa-presenca-container" style="display:none; margin-top: 1em;">
+                    <label for="observacoes-lamina-chave-completa-presenca">Observações sobre a Lâmina</label>
+        <br>
+                    <textarea id="observacoes-lamina-chave-completa-presenca" name="observacoes-lamina-chave-completa-presenca" rows="4" cols="50" placeholder="Digite aqui a silca da lâmina caso acompanhe..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="tipo-bateria-chave-completa-presenca-container" style="display:none; margin-top: 1em;">
+                    <label for="tipo-bateria-chave-completa-presenca">Tipo de bateria</label>
+        <br>
+                    <textarea id="tipo-bateria-chave-completa-presenca" name="tipo-bateria-chave-completa-presenca" rows="1" cols="50" placeholder="Digite aqui o tipo de bateria..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="lista-compatibilidade-chave-completa-presenca-container" style="display:none; margin-top: 1em;">
+                    <label for="lista-compatibilidade-chave-completa-presenca">Lista de compatibilidade</label>
+        <br>
+                    <textarea id="lista-compatibilidade-chave-completa-presenca" name="lista-compatibilidade-chave-completa-presenca" rows="4" cols="50" placeholder="Digite aqui a lista de compatibilidade..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="frequencia-chave-completa-presenca-container" style="display:none; margin-top: 1em;">
+                    <label for="frequencia-chave-completa-presenca">Frequência</label>
+        <br>
+                    <textarea id="frequencia-chave-completa-presenca" name="frequencia-chave-completa-presenca" rows="1" cols="50" placeholder="Digite aqui a frequência..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="leitura-chip-chave-completa-presenca-container" style="display:none; margin-top: 1em;">
+                    <label for="leitura-chip-chave-completa-presenca">Leitura do chip</label>
+        <br>
+                    <textarea id="leitura-chip-chave-completa-presenca" name="leitura-chip-chave-completa-presenca" rows="1" cols="50" placeholder="Digite aqui a leitura do chip..." style="resize: none;"></textarea>
+    </div>
+
+
+
+         <!--CHAVE VVDI XN-->      
+
+
+
+    <div id="modelo-chave-vvdi-xn-container" style="display: none; margin-top: 1em;">
+            <label for="modelo-chave-vvdi-xn">Modelo da Chave VVDI</label>
+            <input type="text" id="modelo-chave-vvdi-xn" name="modelo-chave-vvdi-xn" placeholder="Ex: XSDS01EN" style="text-align: center;">    
+    </div>                
+
+
+        <!--CHAVE VVDI XK-->
+            
+
+
+    <div id="modelo-chave-vvdi-xk-container" style="display: none; margin-top: 1em;">
+            <label for="modelo-chave-vvdi-xk">Modelo da Chave VVDI</label>
+            <input type="text" id="modelo-chave-vvdi-xk" name="modelo-chave-vvdi-xk" placeholder="Ex: XKDS01EN" style="text-align: center;">    
+    </div> 
+
+    
+
+        <!--CHAVE VVDI XE-->
+             
+
+
+    <div id="modelo-chave-vvdi-xe-container" style="display: none; margin-top: 1em;">
+            <label for="modelo-chave-vvdi-xe">Modelo da Chave VVDI</label>
+            <input type="text" id="modelo-chave-vvdi-xe" name="modelo-chave-vvdi-xe" placeholder="Ex: XEDS01EN" style="text-align: center;">    
+    </div> 
+
+    
+
+        <!--CHAVE KD B-->
+             
+
+
+    <div id="modelo-chave-kd-b-container" style="display: none; margin-top: 1em;">
+            <label for="modelo-chave-kd-b">Modelo da Chave VVDI</label>
+            <input type="text" id="modelo-chave-kd-b" name="modelo-chave-kd-b" placeholder="Ex: XEDS01EN" style="text-align: center;">    
+    </div>
+
+    
+
+        <!--CHAVE KD NB-->
+             
+
+
+    <div id="modelo-chave-kd-nb-container" style="display: none; margin-top: 1em;">
+            <label for="modelo-chave-kd-nb">Modelo da Chave VVDI</label>
+            <input type="text" id="modelo-chave-kd-nb" name="modelo-chave-kd-nb" placeholder="Ex: XEDS01EN" style="text-align: center;">    
+    </div>
+           
+
+
+            <!--CHAVE CANIVETE COMPLETA-->
+
+
+
+    <div id="chave-canivete-completa-container" style="display: none; margin-top: 1em;">
+        <label for="montadora-chave-canivete-completa">Montadora</label>
+            <select id="montadora-chave-canivete-completa" name="montadora-chave-canivete-completa" style="text-align: center;">
+                    <option value="">Selecione a montadora </option>
+                    <option value="alfa-romeo">Alfa Romeo</option>
+                    <option value="aston-martin">Aston Martin</option>
+                    <option value="audi">Audi</option>
+                    <option value="autel">Autel</option>
+                    <option value="bentley">Bentley</option>
+                    <option value="bmw">BMW</option>
+                    <option value="byd">BYD</option>
+                    <option value="cadillac">Cadillac</option>
+                    <option value="chery">Chery</option>
+                    <option value="chrysler">Chrysler</option>
+                    <option value="citroen">Citroen</option>
+                    <option value="dodge">Dodge</option>
+                    <option value="ferrari">Ferrari</option>
+                    <option value="fiat">Fiat</option>
+                    <option value="ford">Ford</option>
+                    <option value="gm">GM</option>
+                    <option value="honda">Honda</option>
+                    <option value="hyundai">Hyundai</option>
+                    <option value="jaguar">Jaguar</option>
+                    <option value="jeep">Jeep</option>
+                    <option value="kawasaki">Kawasaki</option>
+                    <option value="keydiy">Keydiy</option>
+                    <option value="kia">Kia</option>
+                    <option value="land-rover">Land Rover</option>
+                    <option value="mercedes">Mercedes</option>
+                    <option value="mini">Mini</option>
+                    <option value="mitsubishi">Mitsubishi</option>
+                    <option value="nissan">Nissan</option>
+                    <option value="peugeot">Peugeot</option>
+                    <option value="porsche">Porsche</option>
+                    <option value="range-rover">Range Rover</option>
+                    <option value="renault">Renault</option>
+                    <option value="rolls-royce">Rolls Royce</option>
+                    <option value="ssangyong">Ssangyong</option>
+                    <option value="suzuki">Suzuki</option>
+                    <option value="toyota">Toyota</option>
+                    <option value="volvo">Volvo</option>
+                    <option value="vw">VW</option>
+                    <option value="xhorse">Xhorse</option>
+                    <option value="yamaha">Yamaha</option>
+            </select>
+    </div>
+
+    <div class="status-row-logomarca-chave-canivete-completa" style="display: none; margin-top: 1em;">
+                    <span>Logomarca:</span>
+                    <input type="radio" name="logomarca-chave-canivete-completa" value="incluido" checked> Acompanha
+                    <input type="radio" name="logomarca-chave-canivete-completa" value="nao-incluido"> Não acompanha logomarca
+                    <input type="radio" name="logomarca-chave-canivete-completa" value="nao-se-aplica"> Não possui espaço para logomarca
+    </div>
+
+    <div id="numero-botoes-chave-canivete-completa-container" style="display: none; margin-top: 1em;">
+            <label for="numero-botoes-chave-canivete-completa">Número de botões:</label>
+            <select id="numero-botoes-chave-canivete-completa" name="numero-botoes-chave-canivete-completa" style="text-align: center;">
+                    <option value="">Selecione o número de botões</option>
+                    <option value="1-botao">1 botão</option>
+                    <option value="2-botoes">2 botões</option>
+                    <option value="3-botoes">3 botões</option>
+                    <option value="4-botoes">4 botões</option>
+                    <option value="5-botoes">5 botões</option>
+                    <option value="6-botoes">6 botões</option>
+            </select>
+    </div>    
+
+   <div id="botoes-chave-canivete-completa-container" style="display: none; margin-top: 1em;">
+            <label for="botoes-chave-canivete-completa">Botões da chave</label>
+        <br>
+                    <input type="checkbox" name="botoes[]" value="trava"> Trava<br>
+                    <input type="checkbox" name="botoes[]" value="destrava"> Destrava<br>
+                    <input type="checkbox" name="botoes[]" value="panico"> Pânico<br>
+                    <input type="checkbox" name="botoes[]" value="porta-malas"> Porta-malas<br>
+                    <input type="checkbox" name="botoes[]" value="alarmes"> Partida remota<br>
+                    <input type="checkbox" name="botoes[]" value="outros"> Farol
+    </div>   
+
+    <div id="itens-incluidos-chave-canivete-completa-container" style="display: none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+        <br>
+        
+        <div class="item-row-chave-canivete-completa">
+                    <span>Carcaça completa:</span>
+                    <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+                    <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-canivete-completa">
+                    <span>Circuito interno:</span>
+                    <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+                    <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-canivete-completa">
+                    <span>Bateria:</span>
+                    <input type="radio" name="bateria" value="incluido" checked> Incluído
+                    <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-canivete-completa">
+                    <span>Logomarca:</span>
+                    <input type="radio" name="logomarca" value="incluido" checked> Incluído
+                    <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-canivete-completa">
+                    <span>Adesivo:</span>
+                    <input type="radio" name="adesivo" value="incluido" checked> Incluído
+                    <input type="radio" name="adesivo" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="adesivo" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-canivete-completa">
+                    <span>Lâmina:</span>
+                    <input type="radio" name="lamina" value="incluido" checked> Incluído
+                    <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-canivete-completa">
+                 <span>Chip:</span>
+                    <input type="radio" name="chip" value="incluido" checked> Incluído
+                    <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="chip" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-canivete-completa">
+                    <span>Suporte bateria na carcaça:</span>
+                    <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+                    <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+                    <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-canivete-completa">
+                    <span>Suporte bateria na placa:</span>
+                    <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+                    <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+                    <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+        </div>
+       
+    </div>
+
+    <div id="observacoes-lamina-chave-canivete-completa-container" style="display: none; margin-top: 1em;">
+                    <label for="observacoes-lamina-chave-canivete-completa">Observações sobre a Lâmina</label>
+        <br>
+                    <textarea id="observacoes-lamina-chave-canivete-completa" name="observacoes-lamina-chave-canivete-completa" rows="4" cols="50" placeholder="Digite aqui a silca da lâmina caso acompanhe..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="lista-compatibilidade-chave-canivete-completa-container" style="display: none; margin-top: 1em;">
+                    <label for="lista-compatibilidade-chave-canivete-completa">Lista de compatibilidade</label>
+        <br>
+                    <textarea id="lista-compatibilidade-chave-canivete-completa" name="lista-compatibilidade-chave-canivete-completa" rows="4" cols="50" placeholder="Digite aqui a lista de compatibilidade..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="frequencia-chave-canivete-completa-container" style="display: none; margin-top: 1em;">
+                    <label for="frequencia-chave-canivete-completa">Frequência</label>
+        <br>
+                    <textarea id="frequencia-chave-canivete-completa" name="frequencia-chave-canivete-completa" rows="1" cols="50" placeholder="Digite aqui a frequência..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="leitura-chip-chave-canivete-completa-container" style="display:none; margin-top: 1em;">
+                    <label for="leitura-chip-chave-canivete-completa">Leitura do chip</label>
+        <br>
+                    <textarea id="leitura-chip-chave-canivete-completa" name="leitura-chip-chave-canivete-completa" rows="1" cols="50" placeholder="Digite aqui a leitura do chip..." style="resize: none;"></textarea>
+    </div>
+    
+
+
+            <!--CATEGORIA LISHI-->
+
+
+
+    <div id="tipo-lamina-lishi-container" style="display:none; margin-top: 1em;"> 
+            <label for="tipo-lamina-lishi">Selecione o tipo de Lâmina</label>
+            <select id="tipo-lamina-lishi" name="tipo-lamina-lishi" >
+                    <option value="palito">Palito</option>
+                    <option value="pantografica">Pantográfica</option>
+                    <option value="yale">Yale</option>
+            </select>
+    </div>
+
+    <div id="silca-lishi-container" style="display: none; margin-top: 1em;">
+            <label for="silca-lishi">Digite a Silca</label>
+            <input type="text" id="silca-lishi" name="silca-lishi" placeholder="Ex: HU100;">       
+    </div>
+
+    <div id="lista-compatibilidade-lishi-container" style="display:none; margin-top: 1em;">
+                    <label for="lista-compatibilidade-lishi">Lista de compatibilidade</label>
+        <br>
+                    <textarea id="lista-compatibilidade-lishi" name="lista-compatibilidade-lishi" rows="3" cols="50" placeholder="Digite aqui a lista de compatibilidade..." style="resize: none;"></textarea>
+    </div>
+
+
+
+        <!--CATEGORIA 7 ALARMES-->
+
+<div id="chave-7-alarmes-container" style="display:none; margin-top: 1em;">
+                <label for="montadora-chave-7-alarmes">Montadora</label>
+                <select id="montadora-chave-7-alarmes" name="montadora-chave-7-alarmes" style="text-align: center;">
+                        <option value="">Selecione a montadora</option>
+                        <option value="alfa-romeo">Alfa Romeo</option>
+                        <option value="aston-martin">Aston Martin</option>
+                        <option value="audi">Audi</option>
+                        <option value="autel">Autel</option>
+                        <option value="bentley">Bentley</option>
+                        <option value="bmw">BMW</option>
+                        <option value="byd">BYD</option>
+                        <option value="cadillac">Cadillac</option>
+                        <option value="chery">Chery</option>
+                        <option value="chrysler">Chrysler</option>
+                        <option value="citroen">Citroen</option>
+                        <option value="dodge">Dodge</option>
+                        <option value="ferrari">Ferrari</option>
+                        <option value="fiat">Fiat</option>
+                        <option value="ford">Ford</option>
+                        <option value="gm">GM</option>
+                        <option value="honda">Honda</option>
+                        <option value="hyundai">Hyundai</option>
+                        <option value="jaguar">Jaguar</option>
+                        <option value="jeep">Jeep</option>
+                        <option value="kawasaki">Kawasaki</option>
+                        <option value="keydiy">Keydiy</option>
+                        <option value="kia">Kia</option>
+                        <option value="land-rover">Land Rover</option>
+                        <option value="mercedes">Mercedes</option>
+                        <option value="mini">Mini</option>
+                        <option value="mitsubishi">Mitsubishi</option>
+                        <option value="nissan">Nissan</option>
+                        <option value="peugeot">Peugeot</option>
+                        <option value="porsche">Porsche</option>
+                        <option value="range-rover">Range Rover</option>
+                        <option value="renault">Renault</option>
+                        <option value="rolls-royce">Rolls Royce</option>
+                        <option value="ssangyong">Ssangyong</option>
+                        <option value="suzuki">Suzuki</option>
+                        <option value="toyota">Toyota</option>
+                        <option value="volvo">Volvo</option>
+                        <option value="vw">VW</option>
+                        <option value="xhorse">Xhorse</option>
+                        <option value="yamaha">Yamaha</option>        
+        </select>
+</div>
+
+    <div class="status-row-logomarca-chave-completa-7-alarmes" style="display: none; margin-top: 1em;">
+                    <span>Logomarca:</span>
+                    <input type="radio" name="logomarca-chave-7-alarmes" value="incluido" checked> Acompanha
+                    <input type="radio" name="logomarca-chave-7-alarmes" value="nao-incluido"> Não acompanha logomarca
+                    <input type="radio" name="logomarca-chave-7-alarmes" value="nao-se-aplica"> Não possui espaço para logomarca
+    </div>
+
+    <div id="numero-botoes-chave-7-alarmes-container" style="display: none; margin-top: 1em;">
+            <label for="numero-botoes-chave-7-alarmes">Número de botões:</label>
+            <select id="numero-botoes-chave-7-alarmes" name="numero-botoes-chave-7-alarmes" style="text-align: center;">
+                    <option value="">Selecione o número de botões</option>
+                    <option value="1-botao">1 botão</option>
+                    <option value="2-botoes">2 botões</option>
+                    <option value="3-botoes">3 botões</option>
+                    <option value="4-botoes">4 botões</option>
+                    <option value="5-botoes">5 botões</option>
+            </select>
+    </div>
+
+    <div id="lista-botoes-chave-7-alarmes-container" style="display: none; margin-top: 1em;">
+            <label for="lista-botoes-chave-7-alarmes">Botões da chave</label>
+        <br>
+                    <input type="checkbox" name="botoes[]" value="trava"> Trava<br>
+                    <input type="checkbox" name="botoes[]" value="destrava"> Destrava<br>
+                    <input type="checkbox" name="botoes[]" value="panico"> Pânico<br>
+                    <input type="checkbox" name="botoes[]" value="porta-malas"> Porta-malas<br>
+                    <input type="checkbox" name="botoes[]" value="outros"> Farol
+    </div>
+
+    <div id="itens-incluidos-chave-7-alarmes-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+        <br>
+        
+        <div class="item-row-chave-7-alarmes">
+                    <span>Carcaça completa:</span>
+                    <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+                    <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-7-alarmes">
+                    <span>Circuito interno:</span>
+                    <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+                    <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-7-alarmes">
+                    <span>Bateria:</span>
+                    <input type="radio" name="bateria" value="incluido" checked> Incluído
+                    <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-7-alarmes">
+                    <span>Logomarca:</span>
+                    <input type="radio" name="logomarca" value="incluido" checked> Incluído
+                    <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-7-alarmes">
+                    <span>Lâmina:</span>
+                    <input type="radio" name="lamina" value="incluido" checked> Incluído
+                    <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-7-alarmes">
+                 <span>Chip:</span>
+                    <input type="radio" name="chip" value="incluido" checked> Incluído
+                    <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+                    <input type="radio" name="chip" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-7-alarmes">
+                    <span>Suporte bateria na carcaça:</span>
+                    <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+                    <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+                    <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-chave-7-alarmes">
+                    <span>Suporte bateria na placa:</span>
+                    <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+                    <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+                    <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+        </div>
+        
+    </div>
+
+    <div id="tipo-bateria-chave-7-alarmes-container" style="display:none; margin-top: 1em;">
+            <label for="tipo-bateria-chave-7-alarmes">Tipo de bateria</label>
+        <br>
+                    <textarea id="tipo-bateria-chave-7-alarmes" name="tipo-bateria-chave-7-alarmes" rows="1" cols="50" placeholder="Digite aqui o tipo de bateria..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="observacoes-chave-7-alarmes-container" style="display:none; margin-top: 1em;">
+                    <label for="observacoes-chave-7-alarmes">Observações</label>
+        <br>
+                    <textarea id="observacoes-chave-7-alarmes" name="observacoes-chave-7-alarmes" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+
+    </div>
+
+   <div id="frequencia-chave-7-alarmes-container" style="display:none; margin-top: 1em;">
+                    <label for="frequencia-chave-7-alarmes">Frequência</label>
+        <br>
+                    <textarea id="frequencia-chave-7-alarmes" name="frequencia-chave-7-alarmes" rows="1" cols="50" placeholder="Digite aqui a frequência..." style="resize: none;"></textarea>
+    </div>
+
+
+    
+                <!--CATEGORIA CHAVE CANIVETE ADAPTAÇÃO-->
+
+
+
+        <div id="montadora-chave-canivete-adaptacao-container" style="display: none; margin-top: 1em;">
+        <label for="montadora-chave-canivete-adaptacao">Montadora da chave</label>
+        <select id="montadora-chave-canivete-adaptacao" name="montadora-chave-canivete-adaptacao" style="text-align: center;">
+                <option value="">Selecione a montadora</option>
+                <option value="alfa-romeo">Alfa Romeo</option>
+                <option value="aston-martin">Aston Martin</option>
+                <option value="audi">Audi</option>
+                <option value="autel">Autel</option>
+                <option value="bentley">Bentley</option>
+                <option value="bmw">BMW</option>
+                <option value="byd">BYD</option>
+                <option value="cadillac">Cadillac</option>
+                <option value="chery">Chery</option>
+                <option value="chrysler">Chrysler</option>
+                <option value="citroen">Citroen</option>
+                <option value="dodge">Dodge</option>
+                <option value="ferrari">Ferrari</option>
+                <option value="fiat">Fiat</option>
+                <option value="ford">Ford</option>
+                <option value="gm">GM</option>
+                <option value="honda">Honda</option>
+                <option value="hyundai">Hyundai</option>
+                <option value="jaguar">Jaguar</option>
+                <option value="jeep">Jeep</option>
+                <option value="kawasaki">Kawasaki</option>
+                <option value="keydiy">Keydiy</option>
+                <option value="kia">Kia</option>
+                <option value="land-rover">Land Rover</option>
+                <option value="mercedes">Mercedes</option>
+                <option value="mini">Mini</option>
+                <option value="mitsubishi">Mitsubishi</option>
+                <option value="nissan">Nissan</option>
+                <option value="olimpus">olimpus</option>
+                <option value="peugeot">Peugeot</option>
+                <option value="porsche">Porsche</option>
+                <option value="positron">Pósitron</option>
+                <option value="range-rover">Range Rover</option>
+                <option value="renault">Renault</option>
+                <option value="rolls-royce">Rolls Royce</option>
+                <option value="ssangyong">Ssangyong</option>
+                <option value="suzuki">Suzuki</option>
+                <option value="toyota">Toyota</option>
+                <option value="volvo">Volvo</option>
+                <option value="vw">VW</option>
+                <option value="xhorse">Xhorse</option>
+                <option value="yamaha">Yamaha</option>
+        </select>
+        </div>
+
+        <div class="status-row-logomarca-chave-canivete-adaptacao" style="display: none; margin-top: 1em;">
+            <span>Logomarca:</span>
+            <input type="radio" name="logomarca-chave-canivete-adaptacao" value="incluido" checked> Acompanha
+            <input type="radio" name="logomarca-chave-canivete-adaptacao" value="nao-incluido"> Não acompanha logomarca
+            <input type="radio" name="logomarca-chave-canivete-adaptacao" value="nao-se-aplica"> Não possui espaço para logomarca
+        </div>
+
+        <div id="numero-botoes-chave-canivete-adaptacao-container" style="display: none; margin-top: 1em;">
+            <label for="numero-botoes-chave-canivete-adaptacao">Número de botões:</label>
+            <select id="numero-botoes-chave-canivete-adaptacao" name="numero-botoes-chave-canivete-adaptacao" style="text-align: center;">
+                <option value="">Selecione o número de botões</option>
+                <option value="1-botao">1 botão</option>
+                <option value="2-botoes">2 botões</option>
+                <option value="3-botoes">3 botões</option>
+                <option value="4-botoes">4 botões</option>
+                <option value="5-botoes">5 botões</option>
+            </select>
+        </div>
+
+        <div id="itens-incluidos-chave-canivete-adaptacao-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+            <br>
+            
+            <div class="item-row-chave-canivete-adaptacao">
+                <span>Carcaça completa:</span>
+                <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+                <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+                <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-adaptacao">
+                <span>Circuito interno:</span>
+                <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+                <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+                <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-adaptacao">
+                <span>Bateria:</span>
+                <input type="radio" name="bateria" value="incluido" checked> Incluído
+                <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+                <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-adaptacao">
+                <span>Logomarca:</span>
+                <input type="radio" name="logomarca" value="incluido" checked> Incluído
+                <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+                <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-adaptacao">
+                <span>Lâmina:</span>
+                <input type="radio" name="lamina" value="incluido" checked> Incluído
+                <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+                <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-adaptacao">
+                <span>Chip:</span>
+                <input type="radio" name="chip" value="incluido" checked> Incluído
+                <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+                <input type="radio" name="chip" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-adaptacao">
+                <span>Suporte bateria na carcaça:</span>
+                <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+                <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+                <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-adaptacao">
+                <span>Suporte bateria na placa:</span>
+                <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+                <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+                <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+            </div>
+            
+        </div>
+        
+        <div id="tipo-bateria-chave-canivete-adaptacao-container" style="display:none; margin-top: 1em;">
+            <label for="tipo-bateria-chave-canivete-adaptacao">Tipo de bateria</label>
+            <br>
+            <textarea id="tipo-bateria-chave-canivete-adaptacao" name="tipo-bateria-chave-canivete-adaptacao" rows="1" cols="50" placeholder="Ex: 2032, 2025, 2016..." style="resize: none;"></textarea>
+        </div>
+
+        <div id="lista-botoes-chave-canivete-adaptacao-container" style="display: none; margin-top: 1em;">
+            <label for="lista-botoes-chave-canivete-adaptacao">Botões da chave</label>
+            <br>
+            <input type="checkbox" name="botoes-chave-canivete-adaptacao[]" value="trava"> Trava<br>
+            <input type="checkbox" name="botoes-chave-canivete-adaptacao[]" value="destrava"> Destrava<br>
+            <input type="checkbox" name="botoes-chave-canivete-adaptacao[]" value="panico"> Pânico<br>
+            <input type="checkbox" name="botoes-chave-canivete-adaptacao[]" value="porta-malas"> Porta-malas<br>
+            <input type="checkbox" name="botoes-chave-canivete-adaptacao[]" value="outros"> Farol
+        </div>
+
+        <div id="observacoes-chave-canivete-adaptacao-container" style="display:none; margin-top: 1em;">
+            <label for="observacoes-chave-canivete-adaptacao">Observações</label>
+            <br>
+            <textarea id="observacoes-chave-canivete-adaptacao" name="observacoes-chave-canivete-adaptacao" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+        </div>
+
+        <div id="lista-compatibilidade-chave-canivete-adaptacao-container" style="display:none; margin-top: 1em;">
+            <label for="lista-compatibilidade-chave-canivete-adaptacao">Lista de compatibilidade</label>
+            <br>
+            <textarea id="lista-compatibilidade-chave-canivete-adaptacao" name="lista-compatibilidade-chave-canivete-adaptacao" rows="4" cols="50" placeholder="Digite aqui a lista de compatibilidade..." style="resize: none;"></textarea>
+        </div>        
+
+
+
+                <!--CATEGORIA BATERIA-->
+
+
+
+        <div id="marca-bateria-container" style="display:none; margin-top: 1em;">
+            <label for="marca-bateria">Marca bateria</label>
+            <br>
+            <textarea id="marca-bateria" name="marca-bateria" rows="2" cols="50" placeholder="Ex: Panasonic" style="resize: none;"></textarea>
+        </div>
+
+        <div id="numero-bateria-container" style="display:none; margin-top: 1em;">
+            <label for="numero-bateria">Numeração da bateria</label>
+            <br>
+            <textarea id="numero-bateria" name="numero-bateria" rows="2" cols="50" placeholder="Ex:2032, 2025, 2016..." style="resize: none;"></textarea>
+        </div>
+
+
+
+                <!--CATEGORIA OLIMPUS LED AZUL-->
+
+        <div id="numero-botoes-chave-canivete-olimpus-led-azul-container" style="display: none; margin-top: 1em;">
+            <label for="numero-botoes-chave-canivete-olimpus-led-azul">Número de botões:</label>
+            <select id="numero-botoes-chave-canivete-olimpus-led-azul" name="numero-botoes-chave-canivete-olimpus-led-azul" style="text-align: center;">
+                <option value="">Selecione o número de botões</option>
+                <option value="1-botao">1 botão</option>
+                <option value="2-botoes">2 botões</option>
+                <option value="3-botoes">3 botões</option>
+                <option value="4-botoes">4 botões</option>
+                <option value="5-botoes">5 botões</option>
+            </select>
+        </div>
+
+        <div id="lista-botoes-chave-canivete-olimpus-led-azul-container" style="display: none; margin-top: 1em;">
+            <label for="lista-botoes-chave-canivete-olimpus-led-azul">Botões da chave</label>
+            <br>
+            <input type="checkbox" name="botoes-chave-canivete-olimpus-led-azul[]" value="trava"> Trava<br>
+            <input type="checkbox" name="botoes-chave-canivete-olimpus-led-azul[]" value="destrava"> Destrava<br>
+            <input type="checkbox" name="botoes-chave-canivete-olimpus-led-azul[]" value="panico"> Pânico<br>
+            <input type="checkbox" name="botoes-chave-canivete-olimpus-led-azul[]" value="porta-malas"> Porta-malas<br>
+            <input type="checkbox" name="botoes-chave-canivete-olimpus-led-azul[]" value="outros"> Farol
+        </div>
+
+        <div id="itens-incluidos-chave-canivete-olimpus-led-azul-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+            <br>
+            
+            <div class="item-row-chave-canivete-olimpus-led-azul">
+                <span>Carcaça completa:</span>
+                <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+                <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+                <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-olimpus-led-azul">
+                <span>Circuito interno:</span>
+                <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+                <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+                <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-olimpus-led-azul">
+                <span>Bateria:</span>
+                <input type="radio" name="bateria" value="incluido" checked> Incluído
+                <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+                <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-olimpus-led-azul">
+                <span>Logomarca:</span>
+                <input type="radio" name="logomarca" value="incluido" checked> Incluído
+                <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+                <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-olimpus-led-azul">
+                <span>Lâmina:</span>
+                <input type="radio" name="lamina" value="incluido" checked> Incluído
+                <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+                <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-olimpus-led-azul">
+                <span>Chip:</span>
+                <input type="radio" name="chip" value="incluido" checked> Incluído
+                <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+                <input type="radio" name="chip" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-olimpus-led-azul">
+                <span>Suporte bateria na carcaça:</span>
+                <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+                <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+                <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chave-canivete-olimpus-led-azul">
+                <span>Suporte bateria na placa:</span>
+                <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+                <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+                <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+            </div>
+            
+        </div>
+        
+        <div id="tipo-bateria-chave-canivete-olimpus-led-azul-container" style="display:none; margin-top: 1em;">
+            <label for="tipo-bateria-chave-canivete-olimpus-led-azul">Tipo de bateria</label>
+            <br>
+            <textarea id="tipo-bateria-chave-canivete-olimpus-led-azul" name="tipo-bateria-chave-canivete-olimpus-led-azul" rows="1" cols="50" placeholder="Digite aqui o tipo de bateria..." style="resize: none;"></textarea>
+        </div>
+
+        <div id="numero-bateria-chave-canivete-olimpus-led-azul-container" style="display:none; margin-top: 1em;">
+            <label for="numero-bateria-chave-canivete-olimpus-led-azul">Numeração da bateria</label>
+            <br>
+            <textarea id="numero-bateria-chave-canivete-olimpus-led-azul" name="numero-bateria-chave-canivete-olimpus-led-azul" rows="2" cols="50" placeholder="Ex:2032, 2025, 2016..." style="resize: none;"></textarea>
+        </div>        
+
+
+
+                <!--CATEGORIA OLIMPUS LED VERMELHO-->
+
+
+
+       <div id="numero-botoes-chave-canivete-olimpus-led-vermelho-container" style="display: none; margin-top: 1em;">
+    <label for="numero-botoes-chave-canivete-olimpus-led-vermelho">Número de botões:</label>
+    <select id="numero-botoes-chave-canivete-olimpus-led-vermelho" name="numero-botoes-chave-canivete-olimpus-led-vermelho" style="text-align: center;">
+        <option value="">Selecione o número de botões</option>
+        <option value="1-botao">1 botão</option>
+        <option value="2-botoes">2 botões</option>
+        <option value="3-botoes">3 botões</option>
+        <option value="4-botoes">4 botões</option>
+        <option value="5-botoes">5 botões</option>
+    </select>
+</div>
+<div id="lista-botoes-chave-canivete-olimpus-led-vermelho-container" style="display: none; margin-top: 1em;">
+    <label for="lista-botoes-chave-canivete-olimpus-led-vermelho">Botões da chave</label>
+    <br>
+    <input type="checkbox" name="botoes-chave-canivete-olimpus-led-vermelho[]" value="trava"> Trava<br>
+    <input type="checkbox" name="botoes-chave-canivete-olimpus-led-vermelho[]" value="destrava"> Destrava<br>
+    <input type="checkbox" name="botoes-chave-canivete-olimpus-led-vermelho[]" value="panico"> Pânico<br>
+    <input type="checkbox" name="botoes-chave-canivete-olimpus-led-vermelho[]" value="porta-malas"> Porta-malas<br>
+    <input type="checkbox" name="botoes-chave-canivete-olimpus-led-vermelho[]" value="outros"> Farol
+</div>
+<div id="itens-incluidos-chave-canivete-olimpus-led-vermelho-container" style="display:none; margin-top: 1em;">
+    <label>Status dos Itens</label>
+    <br>
+    
+    <div class="item-row-chave-canivete-olimpus-led-vermelho">
+        <span>Carcaça completa:</span>
+        <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+        <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+        <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+    </div>
+
+    <div class="item-row-chave-canivete-olimpus-led-vermelho">
+        <span>Circuito interno:</span>
+        <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+        <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+        <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+    </div>
+
+    <div class="item-row-chave-canivete-olimpus-led-vermelho">
+        <span>Bateria:</span>
+        <input type="radio" name="bateria" value="incluido" checked> Incluído
+        <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+        <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+    </div>
+
+    <div class="item-row-chave-canivete-olimpus-led-vermelho">
+        <span>Logomarca:</span>
+        <input type="radio" name="logomarca" value="incluido" checked> Incluído
+        <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+        <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+    </div>
+
+    <div class="item-row-chave-canivete-olimpus-led-vermelho">
+        <span>Lâmina:</span>
+        <input type="radio" name="lamina" value="incluido" checked> Incluído
+        <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+        <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+    </div>
+
+    <div class="item-row-chave-canivete-olimpus-led-vermelho">
+        <span>Chip:</span>
+        <input type="radio" name="chip" value="incluido" checked> Incluído
+        <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+        <input type="radio" name="chip" value="nao-se-aplica"> N/A
+    </div>
+
+    <div class="item-row-chave-canivete-olimpus-led-vermelho">
+        <span>Suporte bateria na carcaça:</span>
+        <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+        <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+        <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+    </div>
+
+    <div class="item-row-chave-canivete-olimpus-led-vermelho">
+        <span>Suporte bateria na placa:</span>
+        <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+        <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+        <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+    </div>
+    
+</div>
+
+<div id="tipo-bateria-chave-canivete-olimpus-led-vermelho-container" style="display:none; margin-top: 1em;">
+    <label for="tipo-bateria-chave-canivete-olimpus-led-vermelho">Tipo de bateria</label>
+    <br>
+    <textarea id="tipo-bateria-chave-canivete-olimpus-led-vermelho" name="tipo-bateria-chave-canivete-olimpus-led-vermelho" rows="1" cols="50" placeholder="Digite aqui o tipo de bateria..." style="resize: none;"></textarea>
+</div>
+<div id="numero-bateria-chave-canivete-olimpus-led-vermelho-container" style="display:none; margin-top: 1em;">
+    <label for="numero-bateria-chave-canivete-olimpus-led-vermelho">Numeração da bateria</label>
+    <br>
+    <textarea id="numero-bateria-chave-canivete-olimpus-led-vermelho" name="numero-bateria-chave-canivete-olimpus-led-vermelho" rows="2" cols="50" placeholder="Ex:2032, 2025, 2016..." style="resize: none;"></textarea>
+</div>
+
+
+                <!--CATEGORIA CAPA CONTROLE-->
+
+
+
+        <div id="montadora-capa-controle-container" style="display: none; margin-top: 1em;">
+            <label for="montadora-capa-controle">Montadora da chave</label>
+            <select id="montadora-capa-controle" name="montadora-capa-controle" style="text-align: center;">
+                <option value="">Selecione a montadora</option>
+                <option value="alfa-romeo">Alfa Romeo</option>
+                <option value="aston-martin">Aston Martin</option>
+                <option value="audi">Audi</option>
+                <option value="autel">Autel</option>
+                <option value="bentley">Bentley</option>
+                <option value="bmw">BMW</option>
+                <option value="byd">BYD</option>
+                <option value="cadillac">Cadillac</option>
+                <option value="chery">Chery</option>
+                <option value="chrysler">Chrysler</option>
+                <option value="citroen">Citroen</option>
+                <option value="dodge">Dodge</option>
+                <option value="ferrari">Ferrari</option>
+                <option value="fiat">Fiat</option>
+                <option value="ford">Ford</option>
+                <option value="gm">GM</option>
+                <option value="honda">Honda</option>
+                <option value="hyundai">Hyundai</option>
+                <option value="jaguar">Jaguar</option>
+                <option value="jeep">Jeep</option>
+                <option value="kawasaki">Kawasaki</option>
+                <option value="keydiy">Keydiy</option>
+                <option value="kia">Kia</option>
+                <option value="land-rover">Land Rover</option>
+                <option value="mercedes">Mercedes</option>
+                <option value="mini">Mini</option>
+                <option value="mitsubishi">Mitsubishi</option>
+                <option value="nissan">Nissan</option>
+                <option value="peugeot">Peugeot</option>
+                <option value="porsche">Porsche</option>
+                <option value="range-rover">Range Rover</option>
+                <option value="renault">Renault</option>
+                <option value="rolls-royce">Rolls Royce</option>
+                <option value="ssangyong">Ssangyong</option>
+                <option value="suzuki">Suzuki</option>
+                <option value="toyota">Toyota</option>
+                <option value="volvo">Volvo</option>
+                <option value="vw">VW</option>
+                <option value="xhorse">Xhorse</option>
+                <option value="yamaha">Yamaha</option>
+            </select>
+        </div>
+
+        <div id="numero-botoes-capa-controle-container" style="display: none; margin-top: 1em;">
+            <label for="numero-botoes-capa-controle">Número de botões:</label>
+            <select id="numero-botoes-capa-controle" name="numero-botoes-capa-controle" style="text-align: center;">
+                <option value="">Selecione o número de botões</option>
+                <option value="1-botao">1 botão</option>
+                <option value="2-botoes">2 botões</option>
+                <option value="3-botoes">3 botões</option>
+                <option value="4-botoes">4 botões</option>
+                <option value="5-botoes">5 botões</option>
+            </select>
+        </div>
+
+        <div id="lista-botoes-capa-controle-container" style="display: none; margin-top: 1em;">
+            <label for="lista-botoes-capa-controle">Botões da chave</label>
+            <br>
+            <input type="checkbox" name="botoes-capa-controle[]" value="trava"> Trava<br>
+            <input type="checkbox" name="botoes-capa-controle[]" value="destrava"> Destrava<br>
+            <input type="checkbox" name="botoes-capa-controle[]" value="panico"> Pânico<br>
+            <input type="checkbox" name="botoes-capa-controle[]" value="porta-malas"> Porta-malas<br>
+            <input type="checkbox" name="botoes-capa-controle[]" value="outros"> Farol
+        </div>
+
+        <div id="itens-incluidos-capa-controle-container" style="display:none; margin-top: 1em;">
+        <label>Status dos Itens</label>
+        <br>
+        
+        <div class="item-row-capa-controle">
+                <span>Carcaça completa:</span>
+                <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+                <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+                <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-capa-controle">
+                <span>Circuito interno:</span>
+                <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+                <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+                <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-capa-controle">
+                <span>Bateria:</span>
+                <input type="radio" name="bateria" value="incluido" checked> Incluído
+                <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+                <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-capa-controle">
+                <span>Logomarca:</span>
+                <input type="radio" name="logomarca" value="incluido" checked> Incluído
+                <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+                <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-capa-controle">
+                <span>Lâmina:</span>
+                <input type="radio" name="lamina" value="incluido" checked> Incluído
+                <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+                <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-capa-controle">
+                <span>Chip:</span>
+                <input type="radio" name="chip" value="incluido" checked> Incluído
+                <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+                <input type="radio" name="chip" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-capa-controle">
+                <span>Suporte bateria na carcaça:</span>
+                <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+                <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+                <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+        </div>
+
+        <div class="item-row-capa-controle">
+                <span>Suporte bateria na placa:</span>
+                <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+                <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+                <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+        </div>
+        
+        </div>
+
+        <div id="observacoes-capa-controle-container" style="display:none; margin-top: 1em;">
+            <label for="observacoes-capa-controle">Observações</label>
+            <br>
+            <textarea id="observacoes-capa-controle" name="observacoes-capa-controle" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+        </div>
+
+        <div id="lista-compatibilidade-capa-controle-container" style="display:none; margin-top: 1em;">
+            <label for="lista-compatibilidade-capa-controle">Lista de compatibilidade</label>
+            <br>
+            <textarea id="lista-compatibilidade-capa-controle" name="lista-compatibilidade-capa-controle" rows="4" cols="50" placeholder="Digite aqui a lista de compatibilidade..." style="resize: none;"></textarea>
+        </div>
+
+
+
+
+                <!--CATEGORIA CAPA CONTROLE POSITRON-->
+
+
+
+        <div id="modelo-capa-positron-container" style="display:none; margin-top: 1em;">
+            <label for="modelo-capa-positron">Modelo da capa pósitron</label>
+            <br>
+            <textarea id="modelo-capa-positron" name="modelo-capa-positron" rows="2" cols="50" placeholder="Ex: PX42, PXN52..." style="resize: none;"></textarea>
+        </div>
+
+        <div id="numero-botoes-capa-positron-flex-container" style="display: none; margin-top: 1em;">
+            <label for="numero-botoes-capa-positron-flex">Número de botões:</label>
+            <select id="numero-botoes-capa-positron-flex" name="numero-botoes-capa-positron-flex" style="text-align: center;">
+                <option value="">Selecione o número de botões</option>
+                <option value="1-botao">1 botão</option>
+                <option value="2-botoes">2 botões</option>
+                <option value="3-botoes">3 botões</option>
+                <option value="4-botoes">4 botões</option>
+                <option value="5-botoes">5 botões</option>
+            </select>
+        </div>
+
+        <div id="lista-botoes-capa-controle-positron-container" style="display: none; margin-top: 1em;">
+            <label for="lista-botoes-capa-controle-positron">Botões da chave</label>
+            <br>
+            <input type="checkbox" name="botoes-capa-controle-positron[]" value="trava"> Trava<br>
+            <input type="checkbox" name="botoes-capa-controle-positron[]" value="destrava"> Destrava<br>
+            <input type="checkbox" name="botoes-capa-controle-positron[]" value="panico"> Pânico<br>
+            <input type="checkbox" name="botoes-capa-controle-positron[]" value="porta-malas"> Porta-malas<br>
+        </div>
+
+        <div id="itens-incluidos-capa-controle-positron-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+            <br>
+            
+            <div class="item-row-capa-controle-positron">
+                <span>Carcaça completa:</span>
+                <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+                <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+                <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-capa-controle-positron">
+                <span>Circuito interno:</span>
+                <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+                <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+                <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-capa-controle-positron">
+                <span>Bateria:</span>
+                <input type="radio" name="bateria" value="incluido" checked> Incluído
+                <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+                <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-capa-controle-positron">
+                <span>Logomarca:</span>
+                <input type="radio" name="logomarca" value="incluido" checked> Incluído
+                <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+                <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-capa-controle-positron">
+                <span>Lâmina:</span>
+                <input type="radio" name="lamina" value="incluido" checked> Incluído
+                <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+                <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-capa-controle-positron">
+                <span>Chip:</span>
+                <input type="radio" name="chip" value="incluido" checked> Incluído
+                <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+                <input type="radio" name="chip" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-capa-controle-positron">
+                <span>Suporte bateria na carcaça:</span>
+                <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+                <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+                <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-capa-controle-positron">
+                <span>Suporte bateria na placa:</span>
+                <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+                <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+                <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+            </div>
+            
+        </div>
+        
+        <div id="tipo-bateria-capa-controle-positron-container" style="display:none; margin-top: 1em;">
+            <label for="tipo-bateria-capa-controle-positron">Tipo de bateria</label>
+            <br>
+            <textarea id="tipo-bateria-capa-controle-positron" name="tipo-bateria-capa-controle-positron" rows="1" cols="50" placeholder="Digite aqui o tipo de bateria..." style="resize: none;"></textarea>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!--CATEGORIA CHAVE SMART AUTEL-->
+
+        <div id="modelo-chave-autel-container" style="display:none; margin-top: 1em;">
+            <label for="modelo-chave-autel">Observações</label>
+            <br>
+            <textarea id="modelo-chave-autel" name="modelo-chave-autel" rows="2" cols="50" placeholder="Ex: AT002AL..." style="resize: none;"></textarea>
+        </div>
+
+
+
+
+                <!--CATEGORIA CHIFRINHO-->
+
+
+
+        <div id="montadora-chifrinho-container" style="display: none; margin-top: 1em;">
+            <label for="montadora-chifrinho">Montadora da chave</label>
+            <select id="montadora-chifrinho" name="montadora-chifrinho" style="text-align: center;">
+                <option value="">Selecione a montadora</option>
+                <option value="alfa-romeo">Alfa Romeo</option>
+                <option value="aston-martin">Aston Martin</option>
+                <option value="audi">Audi</option>
+                <option value="autel">Autel</option>
+                <option value="bentley">Bentley</option>
+                <option value="bmw">BMW</option>
+                <option value="byd">BYD</option>
+                <option value="cadillac">Cadillac</option>
+                <option value="chery">Chery</option>
+                <option value="chrysler">Chrysler</option>
+                <option value="citroen">Citroen</option>
+                <option value="dodge">Dodge</option>
+                <option value="ferrari">Ferrari</option>
+                <option value="fiat">Fiat</option>
+                <option value="ford">Ford</option>
+                <option value="gm">GM</option>
+                <option value="honda">Honda</option>
+                <option value="hyundai">Hyundai</option>
+                <option value="jaguar">Jaguar</option>
+                <option value="jeep">Jeep</option>
+                <option value="kawasaki">Kawasaki</option>
+                <option value="keydiy">Keydiy</option>
+                <option value="kia">Kia</option>
+                <option value="land-rover">Land Rover</option>
+                <option value="mercedes">Mercedes</option>
+                <option value="mini">Mini</option>
+                <option value="mitsubishi">Mitsubishi</option>
+                <option value="nissan">Nissan</option>
+                <option value="peugeot">Peugeot</option>
+                <option value="porsche">Porsche</option>
+                <option value="range-rover">Range Rover</option>
+                <option value="renault">Renault</option>
+                <option value="rolls-royce">Rolls Royce</option>
+                <option value="ssangyong">Ssangyong</option>
+                <option value="suzuki">Suzuki</option>
+                <option value="toyota">Toyota</option>
+                <option value="volvo">Volvo</option>
+                <option value="vw">VW</option>
+                <option value="xhorse">Xhorse</option>
+                <option value="yamaha">Yamaha</option>
+            </select>
+        </div>
+
+        <div id="itens-incluidos-chifrinho-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+            <br>
+            
+            <div class="item-row-chifrinho">
+                <span>Carcaça completa:</span>
+                <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+                <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+                <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chifrinho">
+                <span>Circuito interno:</span>
+                <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+                <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+                <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chifrinho">
+                <span>Bateria:</span>
+                <input type="radio" name="bateria" value="incluido" checked> Incluído
+                <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+                <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chifrinho">
+                <span>Logomarca:</span>
+                <input type="radio" name="logomarca" value="incluido" checked> Incluído
+                <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+                <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chifrinho">
+                <span>Lâmina:</span>
+                <input type="radio" name="lamina" value="incluido" checked> Incluído
+                <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+                <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chifrinho">
+                <span>Chip:</span>
+                <input type="radio" name="chip" value="incluido" checked> Incluído
+                <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+                <input type="radio" name="chip" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chifrinho">
+                <span>Suporte bateria na carcaça:</span>
+                <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+                <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+                <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-chifrinho">
+                <span>Suporte bateria na placa:</span>
+                <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+                <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+                <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+            </div>
+            
+        </div>
+        
+        <div id="tipo-bateria-chifrinho-container" style="display:none; margin-top: 1em;">
+            <label for="tipo-bateria-chifrinho">Tipo de bateria</label>
+            <br>
+            <textarea id="tipo-bateria-chifrinho" name="tipo-bateria-chifrinho" rows="1" cols="50" placeholder="Digite aqui o tipo de bateria..." style="resize: none;"></textarea>
+        </div>
+
+        <div id="lista-compatibilidade-chifrinho-container" style="display:none; margin-top: 1em;">
+            <label for="lista-compatibilidade-chifrinho">Lista de compatibilidade</label>
+            <br>
+            <textarea id="lista-compatibilidade-chifrinho" name="lista-compatibilidade-chifrinho" rows="4" cols="50" placeholder="Digite aqui a lista de compatibilidade..." style="resize: none;"></textarea>
+        </div>
+
+
+
+
+                <!--CATEGORIA CHIP-->
+
+
+
+        <div id="nome-popular-chip-container" style="display:none; margin-top: 1em;">
+            <label for="nome-popular-chip">Toyota G</label>
+            <br>
+            <textarea id="nome-popular-chip" name="nome-popular-chip" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+        </div>
+
+        <div id="leitura-chip-container" style="display:none; margin-top: 1em;">
+            <label for="leitura-chip">Observações</label>
+            <br>
+            <textarea id="leitura-chip" name="leitura-chip" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+        </div>
+
+        <div id="nome-alternativo-chip-container" style="display:none; margin-top: 1em;">
+            <label for="nome-alternativo-chip">Observações</label>
+            <br>
+            <textarea id="nome-alternativo-chip" name="nome-alternativo-chip" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+        </div>
+
+        
+        <div class="status-row-processo-chip" style="display: none; margin-top: 1em;">
+                <span>Processo Chip:</span>
+                <input type="radio" name="processo-chip" value="programado-clonado" checked> Pode ser programado ou clonado
+                <input type="radio" name="processo-chip" value="programado"> Pode ser programado
+        </div>
+        
+        
+
+
+        <!--CATEGORIA CILINDRO-->
+
+
+
+        <div id="montadora-cilindro-container" style="display: none; margin-top: 1em;">
+            <label for="montadora-cilindro">Montadora da chave</label>
+            <select id="montadora-cilindro" name="montadora-cilindro" style="text-align: center;">
+                <option value="">Selecione a montadora</option>
+                <option value="alfa-romeo">Alfa Romeo</option>
+                <option value="aston-martin">Aston Martin</option>
+                <option value="audi">Audi</option>
+                <option value="autel">Autel</option>
+                <option value="bentley">Bentley</option>
+                <option value="bmw">BMW</option>
+                <option value="byd">BYD</option>
+                <option value="cadillac">Cadillac</option>
+                <option value="chery">Chery</option>
+                <option value="chrysler">Chrysler</option>
+                <option value="citroen">Citroen</option>
+                <option value="dodge">Dodge</option>
+                <option value="ferrari">Ferrari</option>
+                <option value="fiat">Fiat</option>
+                <option value="ford">Ford</option>
+                <option value="gm">GM</option>
+                <option value="honda">Honda</option>
+                <option value="hyundai">Hyundai</option>
+                <option value="jaguar">Jaguar</option>
+                <option value="jeep">Jeep</option>
+                <option value="kawasaki">Kawasaki</option>
+                <option value="keydiy">Keydiy</option>
+                <option value="kia">Kia</option>
+                <option value="land-rover">Land Rover</option>
+                <option value="mercedes">Mercedes</option>
+                <option value="mini">Mini</option>
+                <option value="mitsubishi">Mitsubishi</option>
+                <option value="nissan">Nissan</option>
+                <option value="peugeot">Peugeot</option>
+                <option value="porsche">Porsche</option>
+                <option value="range-rover">Range Rover</option>
+                <option value="renault">Renault</option>
+                <option value="rolls-royce">Rolls Royce</option>
+                <option value="ssangyong">Ssangyong</option>
+                <option value="suzuki">Suzuki</option>
+                <option value="toyota">Toyota</option>
+                <option value="volvo">Volvo</option>
+                <option value="vw">VW</option>
+                <option value="xhorse">Xhorse</option>
+                <option value="yamaha">Yamaha</option>
+            </select>
+        </div>
+
+        <div id="lista-compatibilidade-cilindro-container" style="display:none; margin-top: 1em;">
+            <label for="lista-compatibilidade-cilindro">Lista de compatibilidade</label>
+            <br>
+            <textarea id="lista-compatibilidade-cilindro" name="lista-compatibilidade-cilindro" rows="4" cols="50" placeholder="Digite aqui a lista de compatibilidade..." style="resize: none;"></textarea>
+        </div>
+
+        <div id="itens-incluidos-cilindro-container" style="display:none; margin-top: 1em;">
+            <label>Status dos Itens</label>
+            <br>
+            
+            <div class="item-row-cilindro">
+                <span>Cilindro:</span>
+                <input type="radio" name="cilindro" value="incluido" checked> Incluído
+                <input type="radio" name="cilindro" value="nao-incluido"> Não Incluído
+                <input type="radio" name="cilindro" value="nao-se-aplica"> N/A
+            </div>
+        
+            <div class="item-row-cilindro">
+                <span>Circuito interno:</span>
+                <input type="radio" name="chave-gaveta" value="incluido" checked> Incluído
+                <input type="radio" name="chave-gaveta" value="nao-incluido"> Não Incluído
+                <input type="radio" name="chave-gaveta" value="nao-se-aplica"> N/A
+            </div>
+        </div>
+
+    
+
+        <!--CATEGORIA CONTROLE 7 ALARMES-->
+
+    
+    <div id="montadora-controle-7-alarmes-container" style="display: none; margin-top: 1em;">
+        <label for="montadora-controle-7-alarmes">Montadora da chave</label>
+        <select id="montadora-controle-7-alarmes" name="montadora-controle-7-alarmes" style="text-align: center;">
+            <option value="">Selecione a montadora</option>
+            <option value="alfa-romeo">Alfa Romeo</option>
+            <option value="aston-martin">Aston Martin</option>
+            <option value="audi">Audi</option>
+            <option value="autel">Autel</option>
+            <option value="bentley">Bentley</option>
+            <option value="bmw">BMW</option>
+            <option value="byd">BYD</option>
+            <option value="cadillac">Cadillac</option>
+            <option value="chery">Chery</option>
+            <option value="chrysler">Chrysler</option>
+            <option value="citroen">Citroen</option>
+            <option value="dodge">Dodge</option>
+            <option value="ferrari">Ferrari</option>
+            <option value="fiat">Fiat</option>
+            <option value="ford">Ford</option>
+            <option value="gm">GM</option>
+            <option value="honda">Honda</option>
+            <option value="hyundai">Hyundai</option>
+            <option value="jaguar">Jaguar</option>
+            <option value="jeep">Jeep</option>
+            <option value="kawasaki">Kawasaki</option>
+            <option value="keydiy">Keydiy</option>
+            <option value="kia">Kia</option>
+            <option value="land-rover">Land Rover</option>
+            <option value="mercedes">Mercedes</option>
+            <option value="mini">Mini</option>
+            <option value="mitsubishi">Mitsubishi</option>
+            <option value="nissan">Nissan</option>
+            <option value="peugeot">Peugeot</option>
+            <option value="porsche">Porsche</option>
+            <option value="range-rover">Range Rover</option>
+            <option value="renault">Renault</option>
+            <option value="rolls-royce">Rolls Royce</option>
+            <option value="ssangyong">Ssangyong</option>
+            <option value="suzuki">Suzuki</option>
+            <option value="toyota">Toyota</option>
+            <option value="volvo">Volvo</option>
+            <option value="vw">VW</option>
+            <option value="xhorse">Xhorse</option>
+            <option value="yamaha">Yamaha</option>
+        </select>
+    </div>
+
+    <div id="numero-botoes-controle-7-alarmes-container" style="display: none; margin-top: 1em;">
+        <label for="numero-botoes-controle-7-alarmes">Número de botões:</label>
+        <select id="numero-botoes-controle-7-alarmes" name="numero-botoes-controle-7-alarmes" style="text-align: center;">
+            <option value="">Selecione o número de botões</option>
+            <option value="1-botao">1 botão</option>
+            <option value="2-botoes">2 botões</option>
+            <option value="3-botoes">3 botões</option>
+            <option value="4-botoes">4 botões</option>
+            <option value="5-botoes">5 botões</option>
+        </select>
+    </div>
+
+    <div id="lista-botoes-controle-7-alarmes-container" style="display: none; margin-top: 1em;">
+        <label for="lista-botoes-controle-7-alarmes">Botões da chave</label>
+        <br>
+        <input type="checkbox" name="botoes-controle-7-alarmes[]" value="trava"> Trava<br>
+        <input type="checkbox" name="botoes-controle-7-alarmes[]" value="destrava"> Destrava<br>
+        <input type="checkbox" name="botoes-controle-7-alarmes[]" value="panico"> Pânico<br>
+        <input type="checkbox" name="botoes-controle-7-alarmes[]" value="porta-malas"> Porta-malas<br>
+        <input type="checkbox" name="botoes-controle-7-alarmes[]" value="outros"> Farol
+    </div>
+
+    <div id="cor-controle-7-alarmes-container" style="display:none; margin-top: 1em;">
+        <label for="cor-controle-7-alarmes">Cor do controle</label>
+        <br>
+        <textarea id="cor-controle-7-alarmes" name="cor-controle-7-alarmes" rows="4" cols="50" placeholder="Digite aqui a cor da carcaça..." style="resize: none;"></textarea>
+    </div>
+
+
+
+
+    <!--CONTROLE COMPLETO-->
+
+
+
+    <div id="montadora-controle-completo-container" style="display: none; margin-top: 1em;">
+        <label for="montadora-controle-completo">Montadora da chave</label>
+        <select id="montadora-controle-completo" name="montadora-controle-completo" style="text-align: center;">
+            <option value="">Selecione a montadora</option>
+            <option value="alfa-romeo">Alfa Romeo</option>
+            <option value="aston-martin">Aston Martin</option>
+            <option value="audi">Audi</option>
+            <option value="autel">Autel</option>
+            <option value="bentley">Bentley</option>
+            <option value="bmw">BMW</option>
+            <option value="byd">BYD</option>
+            <option value="cadillac">Cadillac</option>
+            <option value="chery">Chery</option>
+            <option value="chrysler">Chrysler</option>
+            <option value="citroen">Citroen</option>
+            <option value="dodge">Dodge</option>
+            <option value="ferrari">Ferrari</option>
+            <option value="fiat">Fiat</option>
+            <option value="ford">Ford</option>
+            <option value="gm">GM</option>
+            <option value="honda">Honda</option>
+            <option value="hyundai">Hyundai</option>
+            <option value="jaguar">Jaguar</option>
+            <option value="jeep">Jeep</option>
+            <option value="kawasaki">Kawasaki</option>
+            <option value="keydiy">Keydiy</option>
+            <option value="kia">Kia</option>
+            <option value="land-rover">Land Rover</option>
+            <option value="mercedes">Mercedes</option>
+            <option value="mini">Mini</option>
+            <option value="mitsubishi">Mitsubishi</option>
+            <option value="nissan">Nissan</option>
+            <option value="peugeot">Peugeot</option>
+            <option value="porsche">Porsche</option>
+            <option value="range-rover">Range Rover</option>
+            <option value="renault">Renault</option>
+            <option value="rolls-royce">Rolls Royce</option>
+            <option value="ssangyong">Ssangyong</option>
+            <option value="suzuki">Suzuki</option>
+            <option value="toyota">Toyota</option>
+            <option value="volvo">Volvo</option>
+            <option value="vw">VW</option>
+            <option value="xhorse">Xhorse</option>
+            <option value="yamaha">Yamaha</option>
+        </select>
+    </div>
+
+    <div id="numero-botoes-controle-completo-container" style="display: none; margin-top: 1em;">
+        <label for="numero-botoes-controle-completo">Número de botões:</label>
+        <select id="numero-botoes-controle-completo" name="numero-botoes-controle-completo" style="text-align: center;">
+            <option value="">Selecione o número de botões</option>
+            <option value="1-botao">1 botão</option>
+            <option value="2-botoes">2 botões</option>
+            <option value="3-botoes">3 botões</option>
+            <option value="4-botoes">4 botões</option>
+            <option value="5-botoes">5 botões</option>
+        </select>
+    </div>
+
+    <div id="lista-botoes-controle-completo-container" style="display: none; margin-top: 1em;">
+        <label for="lista-botoes-controle-completo">Botões da chave</label>
+        <br>
+        <input type="checkbox" name="botoes-controle-completo[]" value="trava"> Trava<br>
+        <input type="checkbox" name="botoes-controle-completo[]" value="destrava"> Destrava<br>
+        <input type="checkbox" name="botoes-controle-completo[]" value="panico"> Pânico<br>
+        <input type="checkbox" name="botoes-controle-completo[]" value="porta-malas"> Porta-malas<br>
+        <input type="checkbox" name="botoes-controle-completo[]" value="outros"> Farol
+    </div>
+
+    <div id="itens-incluidos-controle-completo-container" style="display:none; margin-top: 1em;">
+        <label>Status dos Itens</label>
+        <br>
+        
+        <div class="item-row-controle-completo">
+            <span>Carcaça completa:</span>
+            <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+            <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+            <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-completo">
+            <span>Circuito interno:</span>
+            <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+            <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+            <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-completo">
+            <span>Bateria:</span>
+            <input type="radio" name="bateria" value="incluido" checked> Incluído
+            <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+            <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-completo">
+            <span>Logomarca:</span>
+            <input type="radio" name="logomarca" value="incluido" checked> Incluído
+            <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+            <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-completo">
+            <span>Lâmina:</span>
+            <input type="radio" name="lamina" value="incluido" checked> Incluído
+            <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+            <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-completo">
+            <span>Chip:</span>
+            <input type="radio" name="chip" value="incluido" checked> Incluído
+            <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+            <input type="radio" name="chip" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-completo">
+            <span>Suporte bateria na carcaça:</span>
+            <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+            <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+            <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-completo">
+            <span>Suporte bateria na placa:</span>
+            <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+            <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+            <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+        </div>
+        
+    </div>
+    
+    <div id="tipo-bateria-controle-completo-container" style="display:none; margin-top: 1em;">
+        <label for="tipo-bateria-controle-completo">Tipo de bateria</label>
+        <br>
+        <textarea id="tipo-bateria-controle-completo" name="tipo-bateria-controle-completo" rows="1" cols="50" placeholder="Digite aqui o tipo de bateria..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="observacoes-controle-completo-container" style="display:none; margin-top: 1em;">
+        <label for="observacoes-controle-completo">Observações</label>
+        <br>
+        <textarea id="observacoes-controle-completo" name="observacoes-controle-completo" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="frequencia-controle-completo-container" style="display:none; margin-top: 1em;">
+        <label for="frequencia-controle-completo">Frequência</label>
+        <br>
+        <textarea id="frequencia-controle-completo" name="frequencia-controle-completo" rows="1" cols="50" placeholder="Digite aqui a frequência..." style="resize: none;"></textarea>
+    </div>
+
+
+
+
+            <!--CATEGORIA CONTROLE POSITRON FLEX-->
+
+
+    <div id="modelo-controle-positron-flex-container" style="display:none; margin-top: 1em;">
+        <label for="modelo-controle-positron-flex">Observações</label>
+        <br>
+        <textarea id="modelo-controle-positron-flex" name="modelo-controle-positron-flex" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="lista-botoes-controle-positron-flex-container" style="display: none; margin-top: 1em;">
+        <label for="lista-botoes-controle-positron-flex">Botões da chave</label>
+        <br>
+        <input type="checkbox" name="botoes-controle-positron-flex[]" value="trava"> Trava<br>
+        <input type="checkbox" name="botoes-controle-positron-flex[]" value="destrava"> Destrava<br>
+        <input type="checkbox" name="botoes-controle-positron-flex[]" value="panico"> Pânico<br>
+        <input type="checkbox" name="botoes-controle-positron-flex[]" value="porta-malas"> Porta-malas<br>
+        <input type="checkbox" name="botoes-controle-positron-flex[]" value="outros"> Farol
+    </div>
+
+    <div id="numero-botoes-controle-positron-flex-container" style="display: none; margin-top: 1em;">
+        <label for="numero-botoes-controle-positron-flex">Número de botões:</label>
+        <select id="numero-botoes-controle-positron-flex" name="numero-botoes-controle-positron-flex" style="text-align: center;">
+            <option value="">Selecione o número de botões</option>
+            <option value="1-botao">1 botão</option>
+            <option value="2-botoes">2 botões</option>
+            <option value="3-botoes">3 botões</option>
+            <option value="4-botoes">4 botões</option>
+            <option value="5-botoes">5 botões</option>
+        </select>
+    </div>
+
+    <div id="itens-incluidos-controle-positron-flex-container" style="display:none; margin-top: 1em;">
+        <label>Status dos Itens</label>
+        <br>
+        
+        <div class="item-row-controle-positron-flex">
+            <span>Carcaça completa:</span>
+            <input type="radio" name="carcaca-completa" value="incluido" checked> Incluído
+            <input type="radio" name="carcaca-completa" value="nao-incluido"> Não Incluído
+            <input type="radio" name="carcaca-completa" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-positron-flex">
+            <span>Circuito interno:</span>
+            <input type="radio" name="circuito-interno" value="incluido" checked> Incluído
+            <input type="radio" name="circuito-interno" value="nao-incluido"> Não Incluído
+            <input type="radio" name="circuito-interno" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-positron-flex">
+            <span>Bateria:</span>
+            <input type="radio" name="bateria" value="incluido" checked> Incluído
+            <input type="radio" name="bateria" value="nao-incluido"> Não Incluído
+            <input type="radio" name="bateria" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-positron-flex">
+            <span>Logomarca:</span>
+            <input type="radio" name="logomarca" value="incluido" checked> Incluído
+            <input type="radio" name="logomarca" value="nao-incluido"> Não Incluído
+            <input type="radio" name="logomarca" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-positron-flex">
+            <span>Lâmina:</span>
+            <input type="radio" name="lamina" value="incluido" checked> Incluído
+            <input type="radio" name="lamina" value="nao-incluido"> Não Incluído
+            <input type="radio" name="lamina" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-positron-flex">
+            <span>Chip:</span>
+            <input type="radio" name="chip" value="incluido" checked> Incluído
+            <input type="radio" name="chip" value="nao-incluido"> Não Incluído
+            <input type="radio" name="chip" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-positron-flex">
+            <span>Suporte bateria na carcaça:</span>
+            <input type="radio" name="suporte-bateria-carcaca" value="incluido"> Incluído
+            <input type="radio" name="suporte-bateria-carcaca" value="nao-incluido" checked> Não Incluído
+            <input type="radio" name="suporte-bateria-carcaca" value="nao-se-aplica"> N/A
+        </div>
+    
+        <div class="item-row-controle-positron-flex">
+            <span>Suporte bateria na placa:</span>
+            <input type="radio" name="suporte-bateria-placa" value="incluido"> Incluído
+            <input type="radio" name="suporte-bateria-placa" value="nao-incluido" checked> Não Incluído
+            <input type="radio" name="suporte-bateria-placa" value="nao-se-aplica"> N/A
+        </div>
+        
+    </div>
+    
+    <div id="tipo-bateria-controle-positron-flex-container" style="display:none; margin-top: 1em;">
+        <label for="tipo-bateria-controle-positron-flex">Tipo de bateria</label>
+        <br>
+        <textarea id="tipo-bateria-controle-positron-flex" name="tipo-bateria-controle-positron-flex" rows="1" cols="50" placeholder="Digite aqui o tipo de bateria..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="tipo-bateria-controle-positron-flex-container" style="display:none; margin-top: 1em;">
+        <label for="tipo-bateria-controle-positron-flex">Tipo bateria</label>
+        <br>
+        <textarea id="tipo-bateria-controle-positron-flex" name="tipo-bateria-controle-positron-flex" rows="2" cols="50" placeholder="2032, 2025, 2016..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="cor-controle-positron-flex-container" style="display:none; margin-top: 1em;">
+        <label for="cor-controle-positron-flex">Observações</label>
+        <br>
+        <textarea id="cor-controle-positron-flex" name="cor-controle-positron-flex" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+    </div>
+
+
+
+
+        <!--CATEGORIA KIT REMO-->
+
+
+
+
+    <div id="montadora-kit-remo-container" style="display: none; margin-top: 1em;">
+        <label for="montadora-kit-remo">Montadora da chave</label>
+        <select id="montadora-kit-remo" name="montadora-kit-remo" style="text-align: center;">
+            <option value="">Selecione a montadora</option>
+            <option value="alfa-romeo">Alfa Romeo</option>
+            <option value="aston-martin">Aston Martin</option>
+            <option value="audi">Audi</option>
+            <option value="autel">Autel</option>
+            <option value="bentley">Bentley</option>
+            <option value="bmw">BMW</option>
+            <option value="byd">BYD</option>
+            <option value="cadillac">Cadillac</option>
+            <option value="chery">Chery</option>
+            <option value="chrysler">Chrysler</option>
+            <option value="citroen">Citroen</option>
+            <option value="dodge">Dodge</option>
+            <option value="ferrari">Ferrari</option>
+            <option value="fiat">Fiat</option>
+            <option value="ford">Ford</option>
+            <option value="gm">GM</option>
+            <option value="honda">Honda</option>
+            <option value="hyundai">Hyundai</option>
+            <option value="jaguar">Jaguar</option>
+            <option value="jeep">Jeep</option>
+            <option value="kawasaki">Kawasaki</option>
+            <option value="keydiy">Keydiy</option>
+            <option value="kia">Kia</option>
+            <option value="land-rover">Land Rover</option>
+            <option value="mercedes">Mercedes</option>
+            <option value="mini">Mini</option>
+            <option value="mitsubishi">Mitsubishi</option>
+            <option value="nissan">Nissan</option>
+            <option value="peugeot">Peugeot</option>
+            <option value="porsche">Porsche</option>
+            <option value="range-rover">Range Rover</option>
+            <option value="renault">Renault</option>
+            <option value="rolls-royce">Rolls Royce</option>
+            <option value="ssangyong">Ssangyong</option>
+            <option value="suzuki">Suzuki</option>
+            <option value="toyota">Toyota</option>
+            <option value="volvo">Volvo</option>
+            <option value="vw">VW</option>
+            <option value="xhorse">Xhorse</option>
+            <option value="yamaha">Yamaha</option>
+        </select>
+    </div>
+
+
+    
+
+    <!--CATEGORIA LOGOMARCA-->
+
+
+
+
+    <div id="montadora-logomarca-container" style="display: none; margin-top: 1em;">
+        <label for="montadora-logomarca">Montadora da chave</label>
+        <select id="montadora-logomarca" name="montadora-logomarca" style="text-align: center;">
+            <option value="">Selecione a montadora</option>
+            <option value="alfa-romeo">Alfa Romeo</option>
+            <option value="aston-martin">Aston Martin</option>
+            <option value="audi">Audi</option>
+            <option value="autel">Autel</option>
+            <option value="bentley">Bentley</option>
+            <option value="bmw">BMW</option>
+            <option value="byd">BYD</option>
+            <option value="cadillac">Cadillac</option>
+            <option value="chery">Chery</option>
+            <option value="chrysler">Chrysler</option>
+            <option value="citroen">Citroen</option>
+            <option value="dodge">Dodge</option>
+            <option value="ferrari">Ferrari</option>
+            <option value="fiat">Fiat</option>
+            <option value="ford">Ford</option>
+            <option value="gm">GM</option>
+            <option value="honda">Honda</option>
+            <option value="hyundai">Hyundai</option>
+            <option value="jaguar">Jaguar</option>
+            <option value="jeep">Jeep</option>
+            <option value="kawasaki">Kawasaki</option>
+            <option value="keydiy">Keydiy</option>
+            <option value="kia">Kia</option>
+            <option value="land-rover">Land Rover</option>
+            <option value="mercedes">Mercedes</option>
+            <option value="mini">Mini</option>
+            <option value="mitsubishi">Mitsubishi</option>
+            <option value="nissan">Nissan</option>
+            <option value="peugeot">Peugeot</option>
+            <option value="porsche">Porsche</option>
+            <option value="range-rover">Range Rover</option>
+            <option value="renault">Renault</option>
+            <option value="rolls-royce">Rolls Royce</option>
+            <option value="ssangyong">Ssangyong</option>
+            <option value="suzuki">Suzuki</option>
+            <option value="toyota">Toyota</option>
+            <option value="volvo">Volvo</option>
+            <option value="vw">VW</option>
+            <option value="xhorse">Xhorse</option>
+            <option value="yamaha">Yamaha</option>
+        </select>
+    </div>
+
+    <div id="material-logomarca-container" style="display:none; margin-top: 1em;">
+        <label for="material-logomarca">Material da Logomarca</label>
+        <br>
+        <textarea id="material-logomarca" name="material-logomarca" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+    </div>
+
+    <div id="dimensões-logomarca-container" style="display:none; margin-top: 1em;">
+        <label for="dimensões-logomarca">Dimensões</label>
+        <br>
+        <textarea id="dimensões-logomarca" name="dimensões-logomarca" rows="2" cols="50" placeholder="Digite aqui suas observações..." style="resize: none;"></textarea>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div style="margin-top: 2em;">
+        <button type="submit" style="display: block; margin-top: 1em; padding: 10px 20px;">Gerar ficha técnica</button>
+        <button type="reset" style="display: block; margin-top: 1em; padding: 10px 20px;">Limpar</button>
+        </div>
+
+
+
+        
+
+<!-- Templates -->
+<script src="templates/lamina.js"></script>
+<script src="templates/ferramenta-abertura.js"></script>
+<!-- <script src="templates/ferramenta-abertura.js"></script> -->
+<!-- <script src="templates/chave-telecomando-vvdi.js"></script> -->
+<!-- Adicione outros templates conforme for criando -->
+
+
+
+<script src="script.js"></script> 
+        </form>
+
+        
+
+    </body>
+</html>
